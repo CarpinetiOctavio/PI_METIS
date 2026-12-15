@@ -158,9 +158,9 @@ Evidence: Requirements Manual (native Doc, revisions by Octavio only) and the v2
 
 #### Project Proposal — 16/04 and 01/05/2026
 
-Project Proposal: joint (Octavio Carpineti and Kevin Massholder), with AI; versions of 16/04 and 01/05. The domain-agnostic approach was written by Octavio Carpineti.
+Project Proposal: joint (Octavio Carpineti and Kevin Massholder), with AI; versions of 16/04 and 01/05. The domain-agnostic approach was written by Octavio Carpineti. The ClickUp Gantt chart linked in its section 4, a plan that does not record the actual course of the work, was made by Kevin Massholder.
 
-Evidence: Kevin's .docx and PDF with SHA-256, and the editor history of the .docx [link pending]. Base: the course template. Level: DOC + DECL (joint). Annex: [Project Proposal](autoria-y-aportes-anexo.md#project-proposal).
+Evidence: Kevin's .docx and PDF with SHA-256, and the editor history of the .docx [link pending]. Base: the course template. Level: DOC + DECL (joint; Gantt chart). Annex: [Project Proposal](autoria-y-aportes-anexo.md#project-proposal).
 
 ### Architecture and infrastructure
 
