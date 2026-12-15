@@ -4,6 +4,8 @@
 
 This document records who made each piece of the METIS project, and on what evidence. It covers the work of Octavio Carpineti and Kevin Massholder in all project steps, from elicitation to later development, and both of them sign it (see Sign-off).
 
+Each member presents his own capstone presentation documents (the Informe de Proyecto Integrador, IPI, and the defense); they are outside the scope of this document, except for the authorship of the IPI of v1 (see Part 8).
+
 On authorship, this document is authoritative. It does not elaborate on the work: for each piece it gives only the reasoning needed to understand the roles.
 
 METIS repository cut-off: `6612a0a` (staging, 17/11/2026). The repository of the Stage 1 prototype, `Kevinmass/METIS`, is cited by its tip, `1d31f63`.
@@ -20,7 +22,7 @@ Dates are in DD/MM/YYYY format; those without a year are from 2026.
 
 The spreadsheet with which Facundo Ganancias did the thesis calculations was never received; it was requested on 31/03 and on 29/06 (WhatsApp messages, cited and not published). The verification was done by reverse engineering against the text of the thesis. The thesis numbers 15 equations in chapter III (III-1 to III-15, Stage 1) and 263 in chapter IV (IV-1 to IV-263, Stage 2), with continuous numbering that includes proof steps (Octavio's count on the thesis PDF; DOC). As of 09/09/2026 (`f9b4d9c`), `formulas-etapa1.md`, `formulas-etapa2.md`, `docs/auditoria/` and `docs/decisiones/` reference 13 identifiers from chapter III and 244 from chapter IV, and all of them first appear in Octavio's commits; the only identifier that first appears in a commit by Kevin is III-10, and only in `6612a0a` (REPO). The count is by pattern: it does not distinguish equation from table (IV-1, IV-4), it undercounts abbreviated forms and ranges, and it excludes chapter VIII, whose 4 identifiers almost always follow "Figura". The bibliography used in addition to the thesis, which each piece names in its base, was also a source; its equations are not counted.
 
-The `backend/tests/regression/` directory was created in `bdfe89d` (04/05/2026) for the "Tests de regresión contra el Excel de Facundo", which "dependen de que Facundo entregue series reales en formato digital" (`backend/tests/README.md:25-27`, same text in `f9b4d9c` and in `6612a0a`). At both cut-offs it contains only an empty `__init__.py`. The regression against the thesis was done as documented verification (see Regression with tolerances).
+The `backend/tests/regression/` directory was created in `bdfe89d` (04/05/2026) for the "Tests de regresión contra el Excel de Facundo", which "dependen de que Facundo entregue series reales en formato digital" (`backend/tests/README.md:25-27`, same text in `f9b4d9c` and in `6612a0a`). At both cut-offs it contains only an empty `__init__.py`. These tests were Octavio Carpineti's task, conditional on receiving the spreadsheet with which Facundo Ganancias did the thesis calculations, which was never received; the joint work plan of 03/09/2026 records that condition (see Working agreement). On 22/10/2026 Facundo answered that he no longer keeps the thesis spreadsheets (recorded by Kevin Massholder in `pendientes-facundo.md`, `1914cec`): the condition can no longer be met, so these tests are not a pending task. The regression against the thesis was done as documented verification (see Regression with tolerances).
 
 The Spanish names and quotations are those of the originals; the text uses the English name, except for repository paths and for quoted titles and source quotations, which it keeps as in the original.
 
@@ -31,6 +33,9 @@ The Spanish names and quotations are those of the originals; the text uses the E
 | Consolidado | Consolidated Questions | Working agreement; DECISIONS 011–031; `pendientes-facundo.md`; Consolidated Questions v3 |
 | planilla de outputs de Etapa 2 | Stage 2 outputs spreadsheet | Theoretical Understanding |
 | Anteproyecto | Project Proposal | Attribution method note; Scope delimitation; Project Proposal; Cover pages with both names |
+| Informe de Proyecto Integrador (IPI) | Capstone Project Report (IPI) | What this document is; IPI of v1 |
+| "METIS - Informe Final de Grado" | "METIS - Final Degree Report" | IPI of v1 |
+| Bloque A: Presentación, Diagnóstico y Objetivos; Bloque B: Marco Teórico | Block A: Presentation, Diagnosis and Objectives; Block B: Theoretical Framework | IPI of v1 |
 | Ingeniería de Software V1.0, V2.0 | Software Engineering V1.0, V2.0 | DECISION 070; Requirements document |
 | Arquitectura | Architecture | Architecture v1.0 and v2.0; Cover pages with both names |
 | plan SMTP | SMTP plan | Authentication up to 09/09; Use of AI |
@@ -59,15 +64,21 @@ The Spanish names and quotations are those of the originals; the text uses the E
 | `fase3-testing.md` | phase 3, testing | Phase 3 — integrity of the Stage 2 test suite; Figures |
 | `fase4-e2e-coreEstadistico.md` | phase 4, end-to-end, statistical engine | Phase 4 — end-to-end regression; Figures |
 | `regresion-e2e-coreEstadistico/` | end-to-end regression, statistical engine | Phase 4 — end-to-end regression |
-| `pendientes-facundo.md` | log of queries to the advisors | `pendientes-facundo.md`; Consolidated Questions v3; Temporal aggregation to annual maxima; Figures |
+| `pendientes-facundo.md` | log of queries to the advisors | Reading guide; `pendientes-facundo.md`; Consolidated Questions v3; Temporal aggregation to annual maxima; Comparison with other tools; Figures |
 | `docs/auditoria/hallazgos/` | findings | Targeted audit of Stage 2 domain constraints; Figures |
 | `restricciones-dominio-etapa2.md` | Stage 2 domain constraints | Targeted audit of Stage 2 domain constraints; Figures |
+| `hallazgo-timestamps-desalineados.md` | finding: misaligned timestamps | Frontend and integration |
+| `auditoria-formulas-latex.md` | audit of the (LaTeX) formulas | Explanation of the Stage 1 statistical tests |
+| `hallazgo-gen-pareto-convenciones.md` | finding: Generalized Pareto conventions | Generalized Pareto in v1 |
+| `docs/auditoria/comparacion-herramientas/` | comparison with other tools | Comparison with other tools |
+| `hallazgo-ut-planilla-causa-c.md` | finding: U_T of the spreadsheet, cause C | Comparison with other tools |
+| `consolidacion-e2e.md` | end-to-end consolidation | Comparison with other tools |
 | `core/etapa1/` | Stage 1 code | Explanation of the Stage 1 statistical tests; Figures |
 | `core/etapa2/` | Stage 2 code | Figures |
 
 ## Part 3 — Attribution method note
 
-Levels. REPO: the piece rests on a commit or on a file:line; the commit is enough. DOC: a dated document outside the repository shows it; the document is enough. DECL: it rests only on Octavio's declaration; it carries Kevin's sign-off, not to verify that Octavio did it, but because it is a claim with no document behind it.
+Levels. REPO: the piece rests on a commit or on a file:line; the commit is enough. DOC: a dated document outside the repository shows it; the document is enough. DECL: it rests only on the declaration of one of the signatories; it carries the other's sign-off, not to verify what is declared, but because it is a claim with no document behind it. A DECL is Octavio's unless the level gives Kevin as the declarant.
 
 Roles. Each piece separates what each person did (detected, formulated, decided, recorded, implemented), including continuity: created by one person, with later development by another. A piece with split roles is not divided. The authorship of a commit is that of its author. Whoever formulates a question does not confirm the answer, and whoever provides the grounds for a decision does not make it.
 
@@ -75,11 +86,11 @@ Base. Each piece states the base on which it was built: an outside input, such a
 
 Granularity. How much the work is divided into pieces depends on how much git fails to show. Where git shows authorship well, the piece is coarse: one line and one link. Where git is silent or confusing (work prior to the repository, a transcription without a file of its own, a single commit that records work done earlier, such as `5e9edaf`), the piece is finer. The rule is the same for both, and it also separates Kevin's roles that git does not show: the elicitation with Carlos, the prototype in another repository, obtaining answers in person.
 
-Joint. It is used only where both took part (Project Proposal; Scope delimitation). It is not the fallback when the evidence is weak: there, what applies is a DECL with Kevin's sign-off, or claiming less.
+Joint. It is used only where both took part (Project Proposal; Scope delimitation). It is not the fallback when the evidence is weak: there, what applies is a DECL with the other's sign-off, or claiming less.
 
-Gray area. A piece is in the gray area if its authorship is split among people or rests on a DECL that involves another person; each one links to its entry in the annex. Claude is not a person: the separation between what Octavio reasoned or decided and what the AI implemented does not create a gray area, because it is use of AI, established from the start. Continuity after a piece's range, if git shows it, does not split its authorship; outside git, each version belongs to whoever made it. The AI declaration is cross-cutting (see Use of AI).
+Gray area. A piece is in the gray area if its authorship is split among people or rests on a DECL that involves another person; each one links to its entry in the annex. Claude is not a person: the separation between what a member reasoned or decided and what the AI implemented does not create a gray area, because it is use of AI, established from the start. Continuity after a piece's range, if git shows it, does not split its authorship; outside git, each version belongs to whoever made it. The AI declaration is cross-cutting (see Use of AI).
 
-Use of AI. In each line, the separation between what Octavio reasoned or decided and what the AI implemented is Octavio's declaration (DECL).
+Use of AI. In each line, the separation between what Octavio reasoned or decided and what the AI implemented is Octavio's declaration (DECL). Kevin declares his use of AI in Part 7.
 
 Evidence outside the repository. It is cited by name and date, with the marker [link pending] until it has a link. Emails and WhatsApp messages are cited and not published.
 
@@ -87,9 +98,9 @@ Evidence outside the repository. It is cited by name and date, with the marker [
 
 ### Working agreement — 22/07/2026 → 09/09/2026
 
-By team agreement, Octavio Carpineti worked in the repository until his departure for the exchange (09/09/2026). Kevin Massholder began implementing on 22/07/2026, when Octavio deemed the audit of the statistical engine closed (closure recorded on 18/07, `5e9edaf`). From 09/09, development was in Kevin's charge, including the implementation of the advisors' answers to the Consolidated Questions v3.
+The official division of work gave the backend and the core to Octavio Carpineti and the frontend to Kevin Massholder. Octavio worked in the repository until his departure for the exchange (09/09/2026). Kevin began implementing on 22/07/2026, when Octavio deemed the audit of the statistical engine closed (closure recorded on 18/07, `5e9edaf`), and worked on the backend from 31/07 (see Frontend and integration). Kevin's review of open items (02/09/2026) and Octavio's own were combined into a joint work plan (03/09/2026). It assigned Octavio backend work, the authentication work that did not depend on the UCC network, the IV-153 formula and the follow-up with the advisors; proposed assigning him backend tests and CI adjustments, including the regression tests against the thesis, conditional on receiving Facundo Ganancias's spreadsheet (see Reading guide); and assigned Kevin the frontend, governance and infrastructure. Before leaving, Octavio corrected IV-153 (`51bef0a`, 04/09/2026; DECISION 068). From 09/09, with Octavio on exchange, Kevin carried out other tasks of Octavio's batch: PDF export (`54b5d0b`), the fix of DECISION 038 (`a51a9a2`), the production-like configuration for CI and local deployment (`53dbb9c`), the development SMTP server (`54dd5f6`) and the removal of the CI tolerance for exit code 5 (`ae82d0f`). He also sent and followed up the Consolidated Questions v3, and completed backend reviews he had first passed to Octavio. From then on, development was in his charge, including the implementation of the advisors' answers to the Consolidated Questions v3.
 
-Base: —. Level: REPO + DECL. Annex: [Working agreement](autoria-y-aportes-anexo.md#working-agreement).
+Base: —. Level: REPO + DOC + DECL (official division and reviews: Kevin; end of the audit and joint plan: Octavio). Annex: [Working agreement](autoria-y-aportes-anexo.md#working-agreement).
 
 ## Part 5 — Pieces
 
@@ -249,7 +260,7 @@ Base: Facundo Ganancias's thesis: series, results and model selection for the 9 
 
 #### `pendientes-facundo.md` — 18/07/2026 (precursor: PDF of 14/07 [link pending])
 
-`pendientes-facundo.md`: log of queries to the advisors, created by Octavio Carpineti (`5e9edaf`, 18/07/2026), with the questions from the engine audit written for closed-ended answers. The writing, with AI. Kevin Massholder added the temporal aggregation section (12/08 to 29/08/2026, DECISIONS 057, 065, 066 and 067) and, from 18/10/2026, the answers received (see Consolidated Questions v3). He also added question sections on the Generalized Pareto (`518b7b3`, 01/10) and the significance level (`b6d6c65`, 19/10).
+`pendientes-facundo.md`: log of queries to the advisors, created by Octavio Carpineti (`5e9edaf`, 18/07/2026), with the questions from the engine audit written for closed-ended answers. The writing, with AI. Kevin Massholder added the temporal aggregation section (12/08 to 29/08/2026, DECISIONS 057, 065, 066 and 067) and, from 18/10/2026, the answers received (see Consolidated Questions v3). He also added question sections on the Generalized Pareto (`518b7b3`, 01/10) and the significance level (`b6d6c65`, 19/10). On 29/10 he recorded the answers to the four questions presented at the meeting with the advisors (`cda6cd3`): U_T and Student's t partition with odd n (see Comparison with other tools), the Mann-Kendall tails (from his audit of 20/09) and the Generalized Pareto.
 
 Base: —. Level: REPO + DOC + DECL (AI).
 
@@ -271,7 +282,7 @@ Base: —. Level: REPO + DOC + DECL. Annex: [Consolidated Questions v3](autoria-
 
 #### Frontend and integration — from 22/07/2026
 
-Frontend and integration: Kevin Massholder. `frontend/`, from 22/07 (`3945674`); `api/` and `services/`, from 31/07 (`d93e972`, `73f6e59`). It includes DECISIONS 038 (`1588f33`, 29/07), 062 (`2cbd503`, 18/08) and 063 (`92029bf`, 18/08), and his commits in the engine that do not belong to another of his pieces.
+Frontend and integration: Kevin Massholder. `frontend/`, from 22/07 (`3945674`); `api/` and `services/`, from 31/07 (`d93e972`, `73f6e59`). The backend work includes the connection of Stage 2 through the stream (DECISIONS 052 to 055, 09/08); the series exposed in the results (DECISION 058, 12/08); the history (DECISIONS 048, 062 and 080, 31/07 to 21/10); the wiring of the custom Cramer partition (DECISION 036, 29/07; applied on 18/08), which the engine already accepted (`db67490`, 05/05); the flagging of every value beyond the two Chow thresholds, which extends DECISION 018 (DECISION 079, 18/10); the minimum coverage of interior years chosen by the user (DECISION 081, 22/10); and backend dependencies installed from a lock with hashes (DECISION 082, 22/10). It also includes DECISIONS 038 (`1588f33`, 29/07, with its fix `a51a9a2`, 09/10) and 063 (`92029bf`, 18/08), the finding on misaligned timestamps (`hallazgo-timestamps-desalineados.md`, `c0012a1`, 20/09) and his commits in the engine that do not belong to another of his pieces.
 
 Base: —. Level: REPO.
 
@@ -289,7 +300,7 @@ Base: Carlos Catalini: hydrological year (meeting of 13/04, the source stated by
 
 #### Explanation of the Stage 1 statistical tests — 18/08 → 01/10/2026
 
-Explanation of the Stage 1 statistical tests (DECISION 064 and its breakdown): Kevin Massholder, from 18/08 (`02dabba`) to 01/10 (`2dc0ad9`, addendum to 064). Code in `core/etapa1/` and `core/types.py`, with its tests.
+Explanation of the Stage 1 statistical tests (DECISION 064 and its breakdown): Kevin Massholder, from 18/08 (`02dabba`) to 01/10 (`2dc0ad9`, addendum to 064). Code in `core/etapa1/` and `core/types.py`, with its tests, and the audit of the formulas of the step-by-step mode (`auditoria-formulas-latex.md`, `59f9114`, 20/09).
 
 Base: —. Level: REPO.
 
@@ -307,9 +318,9 @@ Base: Carlos Catalini: request in the advisors' feedback, item C (`decision073.m
 
 #### Generalized Pareto in v1 (DECISION 074) — 01/10 → 29/10/2026
 
-Generalized Pareto in v1 (DECISION 074): Kevin Massholder. Pending validation on 01/10 (`9c334cd`); out of the v1 calculation on 29/10 (`2e1f1ef`; `EXCLUIDAS_V1`, `distributions/__init__.py:82`). On 01/10 he added an addendum to DECISION 068 (`518b7b3`, `decision068.md:122-130`).
+Generalized Pareto in v1 (DECISION 074): Kevin Massholder. On 01/10 he documented the finding on sign conventions, with its analysis script (`hallazgo-gen-pareto-convenciones.md`, `518b7b3`), and added an addendum to DECISION 068 (`518b7b3`, `decision068.md:122-130`); pending validation on 01/10 (`9c334cd`); out of the v1 calculation on 29/10 (`2e1f1ef`; `EXCLUIDAS_V1`, `distributions/__init__.py:82`), after Facundo Ganancias's answer of 29/10. DECISION 068 (correction of IV-153, Least Squares) is Octavio Carpineti's: the record of Carlos Catalini's confirmation (`4ea53f2`, 13/08/2026), the correction (`51bef0a`) and the decision (`b7ff241`), 04/09/2026.
 
-Base: Facundo Ganancias's thesis (`decision068.md:125-126`). Level: REPO.
+Base: Facundo Ganancias's thesis (`decision068.md:125-126`); DECISION 068 (Octavio Carpineti). Level: REPO.
 
 #### PDF export (DECISION 075) — 06/10/2026
 
@@ -317,11 +328,23 @@ PDF export (DECISION 075): Kevin Massholder, 06/10 (`54b5d0b`; `decision075.md`,
 
 Base: —. Level: REPO.
 
+#### Comparison with other tools — 08/10/2026
+
+Comparison of METIS with SAMHIA, R (lmom), SciPy and a spreadsheet, with its scripts and results (`docs/auditoria/comparacion-herramientas/`); the U_T finding (`hallazgo-ut-planilla-causa-c.md`), which applies cause C of the A/B/C/D cause framework; and two questions added to `pendientes-facundo.md`, on U_T and on Student's t partition with odd n (Q16, raised by Octavio Carpineti in Phase 4, `consolidacion-e2e.md:386`, `5e9edaf`): Kevin Massholder, with Claude Code. The commit (`c9fcce0`, 08/10/2026) has git author `Claude` and entered through PR #109, merged by Kevin (see Use of AI).
+
+Base: Carlos Catalini (request of 08/10/2026); A/B/C/D cause framework (Octavio Carpineti); SAMHIA; Facundo Ganancias's thesis. Level: REPO + DECL (Kevin: authorship of the `Claude` commit).
+
 #### Authentication: later development — 08/10 → 02/11/2026
 
 Later development of authentication, in Kevin Massholder's charge: Mailpit (DECISION 049; `956a436`, 08/10, `decision049.md:7`; `54dd5f6`), TLS errors (`10d0197`), timeout (`adb60a2`) and password recovery (DECISION 085; `2607d36`, `3b7307f`, `cac9cfa`).
 
 Base: —. Level: REPO.
+
+#### Intranet deployment (DECISION 083) — 09/10 → 02/11/2026
+
+Intranet deployment (DECISION 083): Kevin Massholder, 02/11. Before it, the production-like configuration for CI and local deployment, with its smoke test (`53dbb9c`, 09/10).
+
+Evidence: `docs/decisiones/decision083.md`. Base: IT (environment: container server, SMTP, domain user). Level: REPO.
 
 #### Ruleset "staging y main" — 22/10/2026
 
@@ -329,15 +352,9 @@ Ruleset "staging y main" (active on both branches, without exceptions, with a ma
 
 Base: Kevin Massholder's DECISION 077. Level: REPO (Kevin's written acknowledgment) + DOC. Annex: [Ruleset "staging y main"](autoria-y-aportes-anexo.md#ruleset-staging-y-main).
 
-#### Intranet deployment (DECISION 083) — 02/11/2026
-
-Intranet deployment (DECISION 083): Kevin Massholder, 02/11.
-
-Evidence: `docs/decisiones/decision083.md`. Base: IT (environment: container server, SMTP, domain user). Level: REPO.
-
 ## Part 6 — Figures
 
-Lines per author of the files of each piece, at two cut-offs of the METIS repository: `f9b4d9c` (09/09/2026, merge of Octavio Carpineti's last PR) and `6612a0a` (staging, 17/11/2026). Method: `git blame --line-porcelain -w -M -C`; non-empty lines are counted, attributed to the author of the commit that introduced them, with each person's git identities combined. Lines whose git author is `Claude` are kept separate and are not attributed to anyone. The figures measure only what is versioned, and each cut-off includes edits made after the piece's range. Excluded are `docker-compose.ci.yml`, `docker-compose.ucc.yml` and `docker-compose.ucc-tls.yml` (compose, Dockerfile and nginx row), `.github/workflows/carga-sostenida.yml` (CI row) and `pipeline/referencia_etapa1_alfa_005.json`, Kevin Massholder's reference JSON (engine tests row).
+Lines per author of the files of each piece, and of two cross-cutting directories, at two cut-offs of the METIS repository: `f9b4d9c` (09/09/2026, merge of Octavio Carpineti's last PR) and `6612a0a` (staging, 17/11/2026). Method: `git blame --line-porcelain -w -M -C`; non-empty lines are counted, attributed to the author of the commit that introduced them, with each person's git identities combined. The three commits whose git author is `Claude` (`c9fcce0`, `b58f5ba`, `ac786fe`) entered through PRs #109 and #157, merged by Kevin Massholder, and their lines are attributed to him (see Use of AI). The figures measure only what is versioned, and each cut-off includes edits made after the piece's range. Excluded are `docker-compose.ci.yml`, `docker-compose.ucc.yml` and `docker-compose.ucc-tls.yml` (compose, Dockerfile and nginx row), `.github/workflows/carga-sostenida.yml` (CI row), `pipeline/referencia_etapa1_alfa_005.json`, Kevin Massholder's reference JSON (engine tests row), and `frontend/package-lock.json`, generated by npm (Frontend and integration row). Test rows count `.py` files only.
 
 | Piece | Path | `f9b4d9c` (09/09/2026) | `6612a0a` (staging, 17/11/2026) |
 |---|---|---|---|
@@ -346,8 +363,8 @@ Lines per author of the files of each piece, at two cut-offs of the METIS reposi
 | PI_METIS scaffolding | `backend/metis/api/` | 403 = Octavio 113 (28.0%) · Kevin 290 (72.0%) | 742 = Octavio 121 (16.3%) · Kevin 621 (83.7%) |
 | PI_METIS scaffolding | `backend/metis/services/` | 1,096 = Octavio 438 (40.0%) · Kevin 658 (60.0%) | 1,661 = Octavio 435 (26.2%) · Kevin 1,226 (73.8%) |
 | PI_METIS scaffolding | `docker-compose.yml`, `backend/Dockerfile` and `nginx/` | 83 = Octavio 69 (83.1%) · Kevin 14 (16.9%) | 191 = Octavio 66 (34.6%) · Kevin 125 (65.4%) |
-| PI_METIS scaffolding | `CLAUDE.md` | 175 = Octavio 86 (49.1%) · Kevin 89 (50.9%) | 243 = Octavio 60 (24.7%) · Kevin 170 (70.0%) · Claude 13 (5.3%) |
-| PI_METIS scaffolding | `.claude/rules/architecture/` | 1,077 = Octavio 490 (45.5%) · Kevin 587 (54.5%) | 1,354 = Octavio 481 (35.5%) · Kevin 858 (63.4%) · Claude 15 (1.1%) |
+| PI_METIS scaffolding | `CLAUDE.md` | 175 = Octavio 86 (49.1%) · Kevin 89 (50.9%) | 243 = Octavio 60 (24.7%) · Kevin 183 (75.3%) |
+| PI_METIS scaffolding | `.claude/rules/architecture/` | 1,077 = Octavio 490 (45.5%) · Kevin 587 (54.5%) | 1,354 = Octavio 481 (35.5%) · Kevin 873 (64.5%) |
 | Authentication up to 09/09 | `backend/metis/auth/` | 276 = Octavio 276 (100.0%) · Kevin 0 (0.0%) | 488 = Octavio 294 (60.2%) · Kevin 194 (39.8%) |
 | PI_METIS CI | `.github/workflows/ci.yml` | 74 = Octavio 56 (75.7%) · Kevin 18 (24.3%) | 324 = Octavio 60 (18.5%) · Kevin 264 (81.5%) |
 | Statistical engine | `backend/metis/core/` | 4,219 = Octavio 3,386 (80.3%) · Kevin 833 (19.7%) | 4,634 = Octavio 3,317 (71.6%) · Kevin 1,317 (28.4%) |
@@ -355,14 +372,19 @@ Lines per author of the files of each piece, at two cut-offs of the METIS reposi
 | Statistical engine | `core/etapa2/` (includes `distributions/`) | 2,359 = Octavio 2,310 (97.9%) · Kevin 49 (2.1%) | 2,409 = Octavio 2,300 (95.5%) · Kevin 109 (4.5%) |
 | Statistical engine | `core/etapa2/distributions/` | 2,188 = Octavio 2,188 (100.0%) · Kevin 0 (0.0%) | 2,231 = Octavio 2,178 (97.6%) · Kevin 53 (2.4%) |
 | Statistical engine | `backend/tests/unit/core/` (.py only) | 2,671 = Octavio 1,686 (63.1%) · Kevin 985 (36.9%) | 3,659 = Octavio 1,685 (46.1%) · Kevin 1,974 (53.9%) |
-| Regression with tolerances | `docs/auditoria/regresion/` (entire directory: README and 28 records; it also contains evidence for the A/B/C/D cause framework, the Transcription of the hydrometric information and Phase 4 — end-to-end regression) | 10,240 = Octavio 10,240 (100.0%) | 10,254 = Octavio 10,240 (99.9%) · Kevin 8 (0.1%) · Claude 6 (0.1%) |
+| Regression with tolerances | `docs/auditoria/regresion/` (entire directory: README and 28 records; it also contains evidence for the A/B/C/D cause framework, the Transcription of the hydrometric information and Phase 4 — end-to-end regression) | 10,240 = Octavio 10,240 (100.0%) | 10,254 = Octavio 10,240 (99.9%) · Kevin 14 (0.1%) |
 | Phase 1 — fidelity to the thesis | `fase1-unitarias.md` | 557 = Octavio 557 (100.0%) | 561 = Octavio 557 (99.3%) · Kevin 4 (0.7%) |
 | Phase 2 — wiring and integration | `fase2-cableado.md` | 294 = Octavio 294 (100.0%) | 294 = Octavio 294 (100.0%) |
 | Phase 3 — integrity of the Stage 2 test suite | `fase3-testing.md` | 393 = Octavio 393 (100.0%) | 393 = Octavio 393 (100.0%) |
 | Phase 4 — end-to-end regression | `fase4-e2e-coreEstadistico.md` | 452 = Octavio 452 (100.0%) | 452 = Octavio 452 (100.0%) |
-| `pendientes-facundo.md` | `pendientes-facundo.md` | 859 = Octavio 770 (89.6%) · Kevin 89 (10.4%) · Claude 0 | 1,017 = Octavio 758 (74.5%) · Kevin 233 (22.9%) · Claude 26 (2.6%) |
+| `pendientes-facundo.md` | `pendientes-facundo.md` | 859 = Octavio 770 (89.6%) · Kevin 89 (10.4%) | 1,017 = Octavio 758 (74.5%) · Kevin 259 (25.5%) |
 | Targeted audit of Stage 2 domain constraints | `docs/auditoria/hallazgos/restricciones-dominio-etapa2.md` | 252 = Octavio 252 (100%) | 252 = Octavio 252 (100%) |
-| DECISIONS log | `docs/decisiones/` | 67 = Octavio 39 · Kevin 28 · Claude 0 | 83 = Octavio 39 · Kevin 44 · Claude 0 |
+| Frontend and integration | `frontend/` | 22,277 = Octavio 3 (0.0%) · Kevin 22,274 (100.0%) | 30,502 = Octavio 3 (0.0%) · Kevin 30,499 (100.0%) |
+| Quality | `docs/calidad/` | — (did not exist) | 2,012 = Octavio 12 (0.6%) · Kevin 2,000 (99.4%) |
+| Quality | `carga/` | — (did not exist) | 368 = Kevin 368 (100.0%) |
+| Cross-cutting | `backend/tests/` (.py only; includes `backend/tests/unit/core/`) | 4,954 = Octavio 2,125 (42.9%) · Kevin 2,829 (57.1%) | 10,007 = Octavio 2,116 (21.1%) · Kevin 7,891 (78.9%) |
+| Cross-cutting | `scripts/` | 133 = Kevin 133 (100.0%) | 895 = Kevin 895 (100.0%) |
+| DECISIONS log | `docs/decisiones/` | 67 = Octavio 39 · Kevin 28 | 83 = Octavio 39 · Kevin 44 |
 
 DECISIONS log: the unit is the `decisionNNN.md` file, attributed to the git author of the commit that adds it; `README.md` is not counted. 001–013 come in when `.claude/rules/decisions-log.md` is split in `5e9edaf` (18/07), with headers from Octavio Carpineti's commits from `8eb8ed3` (10/05) to `b0b9196` (18/06); 014–031 are created in `5e9edaf`.
 
@@ -372,11 +394,11 @@ Claude was used as a general implementer in the work of both of them.
 
 Octavio Carpineti: used AI throughout the project, with Claude Chat and Claude Code and separate responsibilities: Claude Chat, the conceptual part; Claude Code, the implementation, with direct access to the repository. Octavio acted as mediator: he debated with Claude Chat and determined the implementation with Claude Code, analyzing what each one indicated. Limitation: both are from the same model family; the separation sought to have them act as independently as possible. The writing inside the repository was also done with AI. Gemini was used only in specific cases: in the transcription of the hydrometric information, where, after Gemini errors, Octavio verified by hand, copying the values from the thesis annex into the spreadsheet, and in the SMTP plan attached to the email of 11/05. The co-authorship lines of the commits (`Co-Authored-By`) are irregular and do not prove the use of AI; this declaration does not depend on them.
 
-Kevin Massholder: [to be completed by Kevin Massholder].
+Kevin Massholder: used AI throughout his work on the project. With Claude Code, with access to the repository, he implemented the frontend, the later backend work, quality and deployment; with Claude Chat, he planned and wrote documentation. The decisions were his: he reviewed and verified each change before merging it. The commits whose git author is `Claude` come from those sessions, because Claude Code made the commits directly.
 
 How AI is read in each line: see Attribution method note.
 
-Base: —. Level: DECL; the SMTP plan with Gemini: DOC (internal PDF metadata).
+Base: —. Level: DECL (each member's part is his own); the SMTP plan with Gemini: DOC (internal PDF metadata).
 
 ## Part 8 — Cross-cutting notes
 
@@ -391,6 +413,12 @@ Evidence: revision histories of each document (see their pieces). Base: —. Lev
 The cover pages and footers that show '2025' come from the template provided for the capstone project and were left in by mistake when the template was copied; the documents are from 2026, as shown by the creation dates and the linked version histories.
 
 Base: template provided by the capstone course. Level: DOC.
+
+### IPI of v1
+
+The IPI of v1 ("METIS - Informe Final de Grado", 09/11/2026) carries both names on its cover and is presented by Kevin Massholder; Octavio Carpineti presents his own IPI with v2. Octavio wrote Block A (presentation of the topic, diagnosis and objectives; units A1 to A5), which the final version keeps in chapters 1, 3 and 4; Block B (theoretical framework; units B1 to B20), which is the base of chapter 5: Kevin reorganized and developed it, kept its figures, redrawn, and added sections of his own. The conclusions under Octavio's name are his. The rest is Kevin's.
+
+Evidence: files of Block A (12/08/2026) and Block B (13/08/2026), the draft "IPI - METIS 20-08-2026" and the final version in Kevin's Drive [link pending]. Base: —. Level: DOC + DECL. Annex: [IPI of v1](autoria-y-aportes-anexo.md#ipi-of-v1).
 
 ## Part 9 — Sign-off
 
