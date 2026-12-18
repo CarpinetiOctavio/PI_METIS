@@ -424,6 +424,6 @@ Evidence: files of Block A (12/08/2026) and Block B (13/08/2026), the draft "IPI
 
 Signatories' sign-off on this document:
 
-Octavio Carpineti — [date]
+Octavio Carpineti — 18/12/2026
 
 Kevin Massholder — [date]

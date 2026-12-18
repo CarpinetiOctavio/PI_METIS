@@ -239,6 +239,6 @@ From *Authorship and Contributions*, Part 8:
 
 Signatories' sign-off on this annex:
 
-Octavio Carpineti — [date]
+Octavio Carpineti — 18/12/2026
 
 Kevin Massholder — [date]
