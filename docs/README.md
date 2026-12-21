@@ -50,6 +50,10 @@ estadística, por eso no vive dentro de `auditoria/`.
 Aporte de cada integrante más allá de los commits: métricas de autoría por área, relevamiento de pendientes y
 consultas a los directores, implementación de las respuestas y fuentes fuera del repositorio.
 
+### `autoria-y-aportes-anexo.md` y `autoria-y-aportes-evidencia/`
+El anexo respalda, hecho por hecho, las piezas de `autoria-y-aportes.md` con autoría repartida o declarada. La carpeta
+tiene la evidencia que estaba fuera del repositorio; su `README.md` es el índice, con el SHA-256 de cada archivo.
+
 ### `historico/`
 Documentos que quedaron superados por trabajo posterior. Nunca se
 borran — se mueven acá con una nota en `historico/README.md` explicando
@@ -243,3 +247,5 @@ registro de cuándo se estableció o modificó.
   `decisiones/` llega a `decision079.md` (078, α configurable; 079, Chow con
   todos los atípicos). Lo que quedó abierto está en `pendientes-tecnicos.md`
   y `auditoria/pendientes/pendientes-facundo.md`.
+- **21/12/2026** — `autoria-y-aportes-evidencia/` creada: 65 archivos de evidencia y su índice, enlazados desde
+  `autoria-y-aportes.md` y `autoria-y-aportes-anexo.md` (este último, agregado en el PR #163).
