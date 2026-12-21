@@ -169,13 +169,13 @@ El CD (deploy automático a producción) está bloqueado hasta confirmar:
   pendiente de consulta a IT, ver `docs/decisiones/decision028.md` — DECISIÓN 028.
 
 **Actualización 18/07/2026:** acceso al servidor de contenedores
-confirmado — usuario de dominio vía portal institucional
-(portal.ucc.edu.ar). Credenciales gestionadas por IT fuera de este
+confirmado — por el medio que habilita IT.
+Credenciales gestionadas por IT fuera de este
 repositorio, no se documentan acá. Uso previsto: deploy de la versión
 estable a `main`, a cargo de Facundo (ver DECISIÓN 028).
 
 **Actualización 09/11/2026:** METIS está desplegado en el servidor de la UCC desde el 29/10/2026 (HTTP) y el
-07/11/2026 (HTTPS autofirmado en el 4443, detrás de Cloudflare), a mano y desde `staging` (DECISIÓN 083,
+07/11/2026 (HTTPS autofirmado en el 4443, detrás del proxy externo), a mano y desde `staging` (DECISIÓN 083,
 `docs/calidad/despliegue-ucc.md`). El CD automático sigue fuera del alcance. `main` solo recibe `staging` cuando lo
 disponen los directores del proyecto.
 

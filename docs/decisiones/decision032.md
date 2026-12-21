@@ -42,7 +42,7 @@ Smoke test manual completo contra el relay real (no mockeado), confirmando ambas
 
 **Camino B — falla real de conexión:** un bug de formato en `.env` (línea con `#` sin espacio, ver DECISIÓN 008) causó que `SMTP_HOST` resolviera a un string inválido, generando un `aiosmtplib.errors.SMTPConnectError` real — no simulado. El `except (aiosmtplib.SMTPException, RuntimeError)` lo capturó correctamente, `logger.exception()` logueó la excepción real, y el endpoint devolvió `500 AUTH_VERIFICATION_EMAIL_FAILED` sin dejar ningún usuario huérfano en la base.
 
-Dos bugs adicionales de configuración SMTP encontrados y corregidos durante esta ronda — documentados en [DECISIÓN 034](decision034.md): hostname (`wally.ucc.edu.ar` vs. el CN real del certificado, `wally.uccor.edu.ar`) y separación de `SMTP_FROM_ADDRESS`/`SMTP_USER`.
+Dos bugs adicionales de configuración SMTP encontrados y corregidos durante esta ronda — documentados en [DECISIÓN 034](decision034.md): hostname (`<HOST-RELAY-ALIAS>` vs. el CN real del certificado, `<HOST-RELAY>`) y separación de `SMTP_FROM_ADDRESS`/`SMTP_USER`.
 
 Cobertura de test también actualizada tras esta ronda: 12/12 (ver DECISIÓN 034, sección "Resuelto").
 

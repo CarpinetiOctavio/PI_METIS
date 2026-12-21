@@ -454,11 +454,11 @@ Bugs encontrados y corregidos durante el smoke test:
   no lo trataba como comentario, el resto de la línea quedaba pegado al
   valor. Trampa nueva de la misma familia que DECISIÓN 008 — pendiente
   sumarla como regla nueva a esa decisión (ver Regla 6 más abajo).
-- `SMTP_HOST=wally.ucc.edu.ar` (dato literal compartido por IT) no
-  coincide con el CN real del certificado (`wally.uccor.edu.ar`) — mismo
+- `SMTP_HOST=<HOST-RELAY-ALIAS>` (dato literal compartido por IT) no
+  coincide con el CN real del certificado (`<HOST-RELAY>`) — mismo
   servidor (misma IP), nombre de host distinto. Corregido, y verificado
   como infraestructura legítima de la UCC (ver DECISIÓN 034).
-- `email.py` usaba `SMTP_USER` (identidad de autenticación, `metis`, sin
+- `email.py` usaba `SMTP_USER` (identidad de autenticación, `<USUARIO-RELAY>`, sin
   dominio) también como remitente del mensaje — el mail se aceptaba y
   encolaba sin error, pero se perdía silenciosamente río abajo (candidato:
   SPF/DMARC sin dominio para validar). Separado en `SMTP_FROM_ADDRESS`.
@@ -466,7 +466,7 @@ Bugs encontrados y corregidos durante el smoke test:
   tests de `test_email.py` quedaron rotos sin que se corriera la suite
   para detectarlo — corregido, 12/12 en verde.
 
-Pasos verificados (Camino A, contra `2200631@ucc.edu.ar` — mismo usuario
+Pasos verificados (Camino A, contra `legajo@ucc.edu.ar` — mismo usuario
 de prueba que Parte 1):
 1. `POST /register` → 201, mail real recibido
 2. Token real extraído del mail
@@ -479,14 +479,14 @@ de prueba que Parte 1):
 
 Todo lo verificado en el smoke test de arriba corrió desde red doméstica,
 nunca desde un host dentro de la intranet de la UCC. Pendientes reales,
-no urgentes hasta que haya acceso al servidor real (`172.16.168.14`) —
+no urgentes hasta que haya acceso al servidor real (`<IP-SERVIDOR>`) —
 ver DECISIÓN 034 para el detalle de qué se verificó desde afuera:
 
-1. Alcanzabilidad de `wally.uccor.edu.ar:587` desde el servidor real de
+1. Alcanzabilidad de `<HOST-RELAY>:587` desde el servidor real de
    la UCC — no verificado. Reglas de firewall interno pueden comportarse
    distinto para tráfico interno vs. externo.
 2. Resolución DNS interna — verificado solo contra DNS público (resolvió
-   a `190.3.95.77` y `200.45.112.13`). Si la UCC usa DNS split-horizon,
+   a `<IP-PUBLICA-RELAY-1>` y `<IP-PUBLICA-RELAY-2>`). Si la UCC usa DNS split-horizon,
    un host interno podría resolver distinto.
 3. Coincidencia de certificado/hostname desde adentro — casi seguro el
    mismo servidor físico, pero no verificado directamente, sólo inferido.
@@ -1487,8 +1487,8 @@ Creado durante el smoke test de feature/auth-refactor en staging local.
 No usar este mail en producción ni en entornos compartidos.
 
 ```
-email:    2200631@ucc.edu.ar
-password: test1234
+email:    legajo@ucc.edu.ar
+password: <clave-de-prueba>
 nombre:   Octavio
 ```
 
@@ -1526,7 +1526,7 @@ genérico. Verificar el valor con `docker inspect pi-postgres-1 | grep
 POSTGRES_USER` antes de correr:
 ```bash
 docker exec pi-postgres-1 bash -c \
-  "psql -U metis -d metis -c \"DELETE FROM users WHERE email = '2200631@ucc.edu.ar';\""
+  "psql -U metis -d metis -c \"DELETE FROM users WHERE email = 'legajo@ucc.edu.ar';\""
 ```
 Verificar que no quedó:
 ```bash
