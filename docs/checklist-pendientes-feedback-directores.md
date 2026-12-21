@@ -210,13 +210,13 @@ Cada sección puede tener un addendum de cierre: revisar antes de mandar.
 ## 5. IT / UCC — despliegue
 
 Decisión de referencia: `docs/decisiones/decision028.md`. El deploy real lo haría Facundo. Acceso al servidor de contenedores
-(portal institucional, usuario de dominio) confirmado el 18/07/2026.
+(por el medio que habilita IT) confirmado el 18/07/2026.
 
 - [ ] **Registry de imágenes saliente** (Docker Hub o GitHub Container Registry): ¿el servidor puede salir a buscarlas?
 - [ ] **Acceso SSH desde GitHub Actions** al servidor, y restricciones de firewall.
 - [ ] **Docker disponible** en los servidores de la UCC.
 - [ ] **SMTP desde adentro de la red:** el smoke test se hizo desde red doméstica. Falta verificar desde el servidor real
-      (`wally.uccor.edu.ar:587`): alcanzabilidad, resolución DNS interna (por si hay split-horizon), coincidencia de
+      (`<HOST-RELAY>:587`): alcanzabilidad, resolución DNS interna (por si hay split-horizon), coincidencia de
       certificado/hostname, y el deploy real en sí.
 - [ ] Cuando exista el compose de producción: mover `--reload` y el bind mount a un `docker-compose.override.yml`.
 

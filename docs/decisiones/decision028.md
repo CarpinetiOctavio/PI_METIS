@@ -15,8 +15,8 @@ feature estable. `main` se pushea únicamente cuando la versión definitiva
 está lista para desplegarse — y ese push queda a cargo específicamente
 de Facundo, como codirector y responsable del entorno de despliegue en
 la intranet de la UCC, no del equipo de desarrollo. El acceso al servidor
-de contenedores (portal.ucc.edu.ar, credenciales gestionadas por IT fuera
-de este repositorio) es el mecanismo concreto con el que se materializa
+de contenedores (por el medio que habilita IT, credenciales gestionadas por
+IT fuera de este repositorio) es el mecanismo concreto con el que se materializa
 ese despliegue.
 
 ### Motivo
@@ -40,15 +40,12 @@ No confirmado si la intranet de la UCC permite acceso saliente desde el
 servidor de producción hacia un registry externo (Docker Hub o GitHub
 Container Registry) para `docker pull` en el pipeline de CI/CD.
 
-Lo único confirmado hasta ahora sobre el firewall de la UCC: bloquea
-acceso entrante (callback de OAuth falló por eso — [DECISIÓN 001](decision001.md),
-flujo descartado documentado en `docs/historico/oauth-descartado.md`) y
-permite acceso saliente hacia `smtp.gmail.com:587` (SMTP funciona). No
-puede asumirse de esto que toda salida esté permitida sin restricción —
-es común que firewalls institucionales permitan salida solo hacia una
-lista blanca de hosts/puertos autorizados, en cuyo caso SMTP pudo haber
-sido autorizado puntualmente sin que eso implique que un registry de
-contenedores también lo esté.
+Lo único confirmado hasta ahora sobre la red de la UCC: no entra tráfico
+externo (el callback de OAuth falló por eso — [DECISIÓN 001](decision001.md),
+flujo descartado documentado en `docs/historico/oauth-descartado.md`) y el
+envío de mails desde el servidor funciona. No puede asumirse de esto que
+toda salida esté permitida: que el mail salga no implica que la salida
+hacia un registry de contenedores también lo esté.
 
 Si la salida a registries externos no está permitida, alternativa
 estándar: registry privado auto-hospedado dentro de la propia intranet
