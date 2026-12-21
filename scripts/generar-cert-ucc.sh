@@ -2,16 +2,16 @@
 # Genera el certificado autofirmado del servidor de la UCC (DECISIÓN 083, parte 2) en certs/metis.crt y
 # certs/metis.key. Corre en el servidor, en el directorio del compose; certs/ está ignorado por git.
 #
-# Uso: scripts/generar-cert-ucc.sh [IP] [dias] [nombre ...]
-#   IP      por defecto 172.16.168.14
-#   dias    por defecto 3650 (el certificado no es de confianza para nadie: Cloudflare en modo "Full" no lo
+# Uso: scripts/generar-cert-ucc.sh <IP> [dias] [nombre ...]
+#   IP      obligatoria, sin valor por defecto: la dirección del servidor (va en el CN y en el SAN)
+#   dias    por defecto 3650 (el certificado no es de confianza para nadie: el proxy externo no lo
 #           valida, así que no hay nada que renovar; una vigencia larga evita un vencimiento por olvido)
-#   nombre  nombres DNS adicionales para el SAN, por ejemplo el de Cloudflare
+#   nombre  nombres DNS adicionales para el SAN, por ejemplo el de la URL pública
 #
 # No pisa un certificado existente: borrar certs/metis.* a propósito para regenerarlo.
 set -euo pipefail
 
-IP="${1:-172.16.168.14}"
+IP="${1:?Uso: scripts/generar-cert-ucc.sh <IP> [dias] [nombre ...]}"
 DIAS="${2:-3650}"
 shift 2 2>/dev/null || shift $# 2>/dev/null || true
 

@@ -280,7 +280,7 @@ Reglas no negociables (JWT en HttpOnly Cookie, API Key en `X-API-Key` y guardada
 
 ## Despliegue en la UCC
 
-El servidor de la UCC (172.16.168.14, publicado por IT en `https://metis.ucc.edu.ar` detrás de Cloudflare, con acceso restringido a la red interna) es un **despliegue adicional**: la defensa corre en Docker local con `scripts/deploy-local.sh`, sin nada de lo que sigue. En el servidor, `COMPOSE_FILE` suma `docker-compose.ucc.yml` (relay real, `restart`, subred `10.250.0.0/24`) y `docker-compose.ucc-tls.yml` (HTTPS autofirmado en el 4443 con `nginx/nginx.ucc.conf`; certificado de `scripts/generar-cert-ucc.sh`, fuera de git) — DECISIÓN 083. El servidor se actualiza a mano desde `staging` (`deploy/ucc` se integró y se borró el 09/11/2026). Procedimiento, pendientes de IT (repunte del proxy al 4443, `real_ip`, reinicio, NTP) y contingencias: `docs/calidad/despliegue-ucc.md`. Las migraciones van después de `--build`: viajan en la imagen.
+El servidor de la UCC (`<IP-SERVIDOR>`, publicado por IT en `<URL-METIS>` detrás de un proxy externo, con acceso restringido a la red interna) es un **despliegue adicional**: la defensa corre en Docker local con `scripts/deploy-local.sh`, sin nada de lo que sigue. En el servidor, `COMPOSE_FILE` suma `docker-compose.ucc.yml` (relay real, `restart`, subred `10.250.0.0/24`) y `docker-compose.ucc-tls.yml` (HTTPS autofirmado en el 4443 con `nginx/nginx.ucc.conf`; certificado de `scripts/generar-cert-ucc.sh`, fuera de git) — DECISIÓN 083. El servidor se actualiza a mano desde `staging` (`deploy/ucc` se integró y se borró el 09/11/2026). Procedimiento, pendientes con IT y contingencias: `docs/calidad/despliegue-ucc.md`. Las migraciones van después de `--build`: viajan en la imagen.
 
 ---
 

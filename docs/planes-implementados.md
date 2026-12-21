@@ -24,7 +24,7 @@ convención de planes en `docs/`; su historia está en `docs/sprint.md` y en `au
 
 | Plan | Qué es |
 |---|---|
-| [`plan-mejoras-post-despliegue-ucc-29-10-2026.md`](plan-mejoras-post-despliegue-ucc-29-10-2026.md) | Despliegue en la UCC y respuestas de Facundo del 29/10. Hecho todo lo que no depende de IT; su sección "Estado al 02/11/2026" dice qué falta (HTTPS, reinicio, NTP). |
+| [`plan-mejoras-post-despliegue-ucc-29-10-2026.md`](plan-mejoras-post-despliegue-ucc-29-10-2026.md) | Despliegue en la UCC y respuestas de Facundo del 29/10. Hecho todo lo que no depende de IT; su sección "Estado al 02/11/2026" dice qué falta. |
 | [`plan-feedback-directores-20-09-2026.md`](plan-feedback-directores-20-09-2026.md) | Feedback de Catalini y Facundo del 20/09: ítems A a F. Frontend hecho (PRs #91 a #95). |
 | [`plan-backend-feedback-directores-20-09-2026.md`](plan-backend-feedback-directores-20-09-2026.md) | Los contratos de backend de ese feedback. C, E y A los ejecutó el frente 16; falta el bloque B. |
 | [`checklist-pendientes-feedback-directores.md`](checklist-pendientes-feedback-directores.md) | Pendientes por persona (Octavio, Facundo, Catalini, IT, Kevin). |
@@ -391,8 +391,8 @@ revirtió la pasada 5 (DECISIÓN 051).
 - **Qué se hizo:**
   - **Defectos D-20 a D-23,** hallados solo con la red, el DNS y el relay reales de la UCC: `SMTP_HOST` con un nombre
     que el certificado no cubre (D-20), un error de TLS sin código de contrato (D-21, con timeout de 20 s), la red que
-    retenía el stream en pausa (D-22, mitigado por IT con una excepción de inspección) y la red de Docker que pisaba el
-    gateway de la ruta de IT (D-23, subred propia 10.250.0.0/24).
+    retenía el stream en pausa (D-22, mitigado por IT) y la subred de Docker, que coincidía con una ruta interna
+    de IT (D-23, subred propia 10.250.0.0/24).
   - **DECISIÓN 083, parte 1:** `docker-compose.ucc.yml` sobre el compose de CI, con reinicio automático, SMTP del relay
     y mailpit apagado; runbook, respaldo de la base (`scripts/respaldo-db.sh`) y addendum a la DECISIÓN 034.
   - **nginx (B1 y B2):** cabeceras de seguridad, `gzip` sin comprimir el SSE, caché de assets y `client_max_body_size`
@@ -407,15 +407,13 @@ revirtió la pasada 5 (DECISIÓN 051).
 - **Cifras al cierre:** backend 960 tests unitarios y 60 de integración (2 se saltean sin Mailpit), frontend 599,
   casos nuevos CE-10a–h y E2E-6.
 - **Quedó abierto:**
-  - **Depende de IT:** repuntar el proxy al 4443 y abrir el firewall (HTTPS de punta a punta, parte 2 de la DECISIÓN
-    083), la IP del proxy para `real_ip`, la rotación de la contraseña SMTP, el reinicio controlado y NTP. El detalle
-    está en la sección "Estado al 09/11/2026" del plan.
+  - **Pendientes con IT,** registrados fuera del repo. El estado está en la sección "Estado al 09/11/2026" del plan.
   - **Manual, en el servidor de la UCC:** hecho el 07/11 (`alembic upgrade head`, migración `007`, HTTPS en el 4443).
     Falta el cron del respaldo con una restauración de prueba, la primera corrida del smoke, la prueba de la pausa por
-    Cloudflare y la sonda desde UCC-Free.
+    el proxy externo y la sonda desde la wifi del campus.
   - **En `pendientes-tecnicos.md`:** reenvío del mail de verificación y token de verificación en la base (B8), límite
     de intentos en nginx (B9) y las sesiones ya emitidas tras cambiar la contraseña.
   - **El libro:** atribuir a la planilla las diferencias de U_T, documentar la convención de t de Student y
     Mann-Kendall, y pasar de 13 a 12 distribuciones donde corresponda. A cargo de Kevin, fuera del repo.
 - **Plan:** [`plan-mejoras-post-despliegue-ucc-29-10-2026.md`](plan-mejoras-post-despliegue-ucc-29-10-2026.md), activo
-  hasta que IT repunte el proxy y haga el reinicio.
+  por pendientes con IT.

@@ -6,7 +6,7 @@
 Con la autenticación propia usuario/contraseña confirmada ([DECISIÓN 001](decision001.md)),
 el sistema necesita verificar que el mail @ucc.edu.ar ingresado al registrarse
 existe realmente. Esto requiere enviar un mail de verificación desde el servidor.
-El servidor tiene acceso saliente a internet confirmado por IT (puerto 587 disponible).
+El servidor puede enviar mails hacia afuera, confirmado por IT.
 Google deprecó la autenticación SMTP con usuario/contraseña simple — se requiere
 uno de los dos métodos actuales.
 
@@ -53,7 +53,7 @@ Agregar a requirements.txt cuando se implemente Parte 2.
 
 ### Actualización 17 de Julio de 2026
 Credenciales de IT recibidas el 10 de Junio de 2026 (cuenta
-`metis-noreply@ucc.edu.ar`, App Password de 16 dígitos, acceso SSH y
+`metis-noreply@ucc.edu.ar`, App Password de 16 dígitos, acceso al servidor y
 SMTP confirmados). La implementación de Parte 2 no se inició en ese
 momento — el trabajo del core estadístico (Etapa 2, auditorías de
 fidelidad y regresión) ocupó el tiempo de desarrollo hasta el cierre de
