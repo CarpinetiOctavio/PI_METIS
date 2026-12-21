@@ -84,5 +84,8 @@ carga/resultados/
 # Certificado TLS del despliegue en la UCC (DECISIÓN 083) — vive solo en el servidor
 certs/
 
+# Configuración de nginx propia del servidor de la UCC (IP del proxy): se versiona solo el README
+nginx/ucc-local/*.conf
+
 # Respaldos de la base (scripts/respaldo-db.sh)
 respaldos/
