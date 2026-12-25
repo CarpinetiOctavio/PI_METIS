@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" width="800" height="352" role="img" aria-labelledby="t d">
+<title id="t">What METIS does: from 24 years of data to the hundred-year flood</title>
+<desc id="d">Three steps, on real data from one river station. Step 1, check the data: 24 bars, the highest flow of each year from 1938-39 to 1961-62, most of them between 40 and 160 cubic meters per second and the highest 458. Eight tests check them: six pass and two do not; METIS warns and goes on. Step 2, fit and rank: twelve curves, ordered from the closest to the data to the farthest. METIS ranks them; the expert chooses one, here the first. Step 3, estimate: the four best curves start together and keep separating past 25 years, in a zone marked as having no data. For the hundred-year flood, the one expected, on average, once in one hundred years, the chosen curve gives 657 cubic meters per second; the four go from 513 to 681.</desc>
+<style>
+  svg { --surface: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --grid: #e4e3df; --mute: #b9b7b0; --soft: #8a8880; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #0d1117; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --mute: #6b6962; --soft: #a09e95; --s1: #3987e5; --s2: #d95926; --s3: #199e70; }
+  }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--ink2); }
+  .ink { fill: var(--ink); } .h { fill: var(--ink); font-weight: 600; font-size: 14px; } .b { fill: var(--ink); font-weight: 600; }
+  .big { fill: var(--ink); font-weight: 600; font-size: 20px; } .num { font-variant-numeric: tabular-nums; }
+  .bg { fill: var(--surface); } .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--ink2); stroke-width: 1; }
+  .f1 { fill: var(--s1); } .fm { fill: var(--mute); } .dot { fill: var(--ink2); }
+  .fs { fill: var(--soft); } .tail { fill: var(--s2); fill-opacity: 0.13; } .kg { stroke: var(--soft); stroke-width: 2; fill: none; }
+  .k1 { stroke: var(--s1); stroke-width: 3; fill: none; } .ext { stroke-dasharray: 6 4; } .dash { stroke: var(--mute); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+  .ok { stroke: var(--s3); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .warn { stroke: var(--s2); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .ring { stroke: var(--surface); stroke-width: 2; } .arrow { stroke: var(--ink2); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker></defs>
+<rect class="bg" x="0" y="0" width="800" height="352" rx="6"/>
+<text class="h" x="20" y="26" text-anchor="start">From 24 years of data to the hundred-year flood</text>
+<text class="" x="20" y="45" text-anchor="start">a real river station: Vado de Río Seco, 1938–39 to 1961–62</text>
+<text class="b" x="20" y="78" text-anchor="start">1. Check the data</text>
+<text class="" x="20" y="96" text-anchor="start">the highest flow of each year</text>
+<rect class="dot" x="21.0" y="220.3" width="7.0" height="25.7"/>
+<rect class="dot" x="30.2" y="234.5" width="7.0" height="11.5"/>
+<rect class="dot" x="39.5" y="220.6" width="7.0" height="25.4"/>
+<rect class="dot" x="48.8" y="232.4" width="7.0" height="13.6"/>
+<rect class="dot" x="58.0" y="222.4" width="7.0" height="23.6"/>
+<rect class="dot" x="67.2" y="181.3" width="7.0" height="64.7"/>
+<rect class="dot" x="76.5" y="196.0" width="7.0" height="50.0"/>
+<rect class="dot" x="85.8" y="231.9" width="7.0" height="14.1"/>
+<rect class="dot" x="95.0" y="216.7" width="7.0" height="29.3"/>
+<rect class="dot" x="104.2" y="235.0" width="7.0" height="11.0"/>
+<rect class="dot" x="113.5" y="230.3" width="7.0" height="15.7"/>
+<rect class="dot" x="122.8" y="204.9" width="7.0" height="41.1"/>
+<rect class="dot" x="132.0" y="230.0" width="7.0" height="16.0"/>
+<rect class="dot" x="141.2" y="234.2" width="7.0" height="11.8"/>
+<rect class="dot" x="150.5" y="222.2" width="7.0" height="23.8"/>
+<rect class="dot" x="159.8" y="178.7" width="7.0" height="67.3"/>
+<rect class="dot" x="169.0" y="126.0" width="7.0" height="120.0"/>
+<rect class="dot" x="178.2" y="146.2" width="7.0" height="99.8"/>
+<rect class="dot" x="187.5" y="180.2" width="7.0" height="65.8"/>
+<rect class="dot" x="196.8" y="206.4" width="7.0" height="39.6"/>
+<rect class="dot" x="206.0" y="214.0" width="7.0" height="32.0"/>
+<rect class="dot" x="215.2" y="230.8" width="7.0" height="15.2"/>
+<rect class="dot" x="224.5" y="208.0" width="7.0" height="38.0"/>
+<rect class="dot" x="233.8" y="204.6" width="7.0" height="41.4"/>
+<line class="axis" x1="20" y1="246" x2="242" y2="246"/>
+<text class="num ink" x="172.625" y="121" text-anchor="middle">458 m³/s</text>
+<text class="num" x="20" y="263" text-anchor="start">1938–39</text>
+<text class="num" x="242" y="263" text-anchor="end">1961–62</text>
+<path class="ok" d="M25,290 l4.5,5 l8,-10"/>
+<path class="ok" d="M53,290 l4.5,5 l8,-10"/>
+<path class="ok" d="M81,290 l4.5,5 l8,-10"/>
+<path class="ok" d="M109,290 l4.5,5 l8,-10"/>
+<path class="ok" d="M137,290 l4.5,5 l8,-10"/>
+<path class="ok" d="M165,290 l4.5,5 l8,-10"/>
+<path class="warn" d="M199,282 L208,297 L190,297 z"/>
+<path class="warn" d="M199,287.5 v4 M199,294 v0.8"/>
+<path class="warn" d="M227,282 L236,297 L218,297 z"/>
+<path class="warn" d="M227,287.5 v4 M227,294 v0.8"/>
+<text class="" x="20" y="320" text-anchor="start">8 tests: 6 pass, 2 do not;</text>
+<text class="" x="20" y="337" text-anchor="start">METIS warns and goes on</text>
+<text class="b" x="286" y="78" text-anchor="start">2. Fit and rank</text>
+<text class="" x="286" y="96" text-anchor="start">12 curves, best fit first</text>
+<rect class="f1" x="286" y="112.0" width="65.9" height="8.6" rx="1.5"/>
+<rect class="fs" x="286" y="124.6" width="74.1" height="8.6" rx="1.5"/>
+<rect class="fs" x="286" y="137.2" width="77.9" height="8.6" rx="1.5"/>
+<rect class="fs" x="286" y="149.8" width="83.3" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="162.3" width="84.3" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="174.9" width="84.8" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="187.5" width="87.0" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="200.1" width="89.1" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="212.7" width="93.2" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="225.2" width="100.6" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="237.8" width="148.2" height="8.6" rx="1.5"/>
+<rect class="fm" x="286" y="250.4" width="164.0" height="8.6" rx="1.5"/>
+<path class="arrow" d="M402,116.2 H358.9"/>
+<text class="ink" x="406" y="120.6" text-anchor="start">chosen</text>
+<text class="" x="286" y="293" text-anchor="start">shorter bar: closer to the data</text>
+<text class="" x="286" y="320" text-anchor="start">METIS ranks;</text>
+<text class="b" x="286" y="337" text-anchor="start">the expert chooses</text>
+<text class="b" x="502" y="78" text-anchor="start">3. Estimate</text>
+<text class="" x="502" y="96" text-anchor="start">the four best curves, up to 100 years</text>
+<rect class="tail" x="586.7" y="112" width="185.3" height="134"/>
+<line class="axis" x1="528" y1="246" x2="772" y2="246"/>
+<text class="num" x="523" y="250.5" text-anchor="end">0</text>
+<line class="grid" x1="528" y1="208.8" x2="586.7" y2="208.8"/>
+<text class="num" x="523" y="213.278" text-anchor="end">200</text>
+<line class="grid" x1="528" y1="171.6" x2="586.7" y2="171.6"/>
+<text class="num" x="523" y="176.056" text-anchor="end">400</text>
+<line class="grid" x1="528" y1="134.3" x2="586.7" y2="134.3"/>
+<text class="num" x="523" y="138.833" text-anchor="end">600</text>
+<path class="kg" d="M530.4,239.4 L531.6,230.8 L532.7,226.0 L533.8,222.2 L534.9,219.1 L536.1,216.3 L537.2,213.8 L538.3,211.6 L539.4,209.5 L540.6,207.6 L541.7,205.9 L542.8,204.2 L543.9,202.6 L545.1,201.1 L546.2,199.7 L547.3,198.4 L548.4,197.1 L549.6,195.8 L550.7,194.6 L551.8,193.5 L552.9,192.4 L554.0,191.3 L555.2,190.2 L556.3,189.2 L557.4,188.3 L558.5,187.3 L559.7,186.4 L560.8,185.5 L561.9,184.6 L563.0,183.7 L564.2,182.9 L565.3,182.1 L566.4,181.3 L567.5,180.5 L568.7,179.7 L569.8,179.0 L570.9,178.3 L572.0,177.5 L573.2,176.8 L574.3,176.1 L575.4,175.4 L576.5,174.8 L577.7,174.1 L578.8,173.5 L579.9,172.8 L581.0,172.2 L582.2,171.6 L583.3,171.0 L584.4,170.4 L585.5,169.8 L586.7,169.2 L591.1,167.0 L595.5,164.9 L599.9,163.0 L604.2,161.1 L608.6,159.2 L613.0,157.5 L617.4,155.8 L621.8,154.2 L626.2,152.6 L630.6,151.1 L635.0,149.7 L639.4,148.3 L643.8,146.9 L648.2,145.5 L652.6,144.2 L657.0,143.0 L661.4,141.7 L665.8,140.5 L670.2,139.4 L674.6,138.2 L679.0,137.1 L683.4,136.0 L687.8,134.9 L692.2,133.9 L696.6,132.8 L701.0,131.8 L705.4,130.8 L709.8,129.8 L714.2,128.9 L718.6,127.9 L723.0,127.0 L727.4,126.1 L731.8,125.2 L736.2,124.3 L740.6,123.5 L745.0,122.6 L749.4,121.8 L753.8,120.9 L758.2,120.1 L762.6,119.3"/>
+<path class="kg" d="M530.4,238.9 L531.6,231.2 L532.7,225.7 L533.8,221.3 L534.9,217.8 L536.1,214.7 L537.2,212.1 L538.3,209.7 L539.4,207.7 L540.6,205.8 L541.7,204.0 L542.8,202.4 L543.9,200.9 L545.1,199.6 L546.2,198.3 L547.3,197.1 L548.4,195.9 L549.6,194.8 L550.7,193.8 L551.8,192.8 L552.9,191.9 L554.0,191.0 L555.2,190.1 L556.3,189.3 L557.4,188.5 L558.5,187.8 L559.7,187.0 L560.8,186.3 L561.9,185.6 L563.0,185.0 L564.2,184.4 L565.3,183.7 L566.4,183.1 L567.5,182.5 L568.7,182.0 L569.8,181.4 L570.9,180.9 L572.0,180.4 L573.2,179.9 L574.3,179.4 L575.4,178.9 L576.5,178.4 L577.7,177.9 L578.8,177.5 L579.9,177.0 L581.0,176.6 L582.2,176.2 L583.3,175.8 L584.4,175.4 L585.5,175.0 L586.7,174.6 L591.1,173.1 L595.5,171.7 L599.9,170.5 L604.2,169.3 L608.6,168.1 L613.0,167.1 L617.4,166.0 L621.8,165.1 L626.2,164.1 L630.6,163.2 L635.0,162.4 L639.4,161.6 L643.8,160.8 L648.2,160.0 L652.6,159.3 L657.0,158.6 L661.4,157.9 L665.8,157.3 L670.2,156.6 L674.6,156.0 L679.0,155.4 L683.4,154.9 L687.8,154.3 L692.2,153.7 L696.6,153.2 L701.0,152.7 L705.4,152.2 L709.8,151.7 L714.2,151.2 L718.6,150.7 L723.0,150.3 L727.4,149.8 L731.8,149.4 L736.2,148.9 L740.6,148.5 L745.0,148.1 L749.4,147.7 L753.8,147.3 L758.2,146.9 L762.6,146.5"/>
+<path class="kg" d="M530.4,242.4 L531.6,230.8 L532.7,224.5 L533.8,219.9 L534.9,216.3 L536.1,213.3 L537.2,210.7 L538.3,208.5 L539.4,206.5 L540.6,204.7 L541.7,203.0 L542.8,201.5 L543.9,200.1 L545.1,198.9 L546.2,197.7 L547.3,196.5 L548.4,195.5 L549.6,194.5 L550.7,193.5 L551.8,192.6 L552.9,191.7 L554.0,190.9 L555.2,190.1 L556.3,189.4 L557.4,188.6 L558.5,188.0 L559.7,187.3 L560.8,186.6 L561.9,186.0 L563.0,185.4 L564.2,184.8 L565.3,184.3 L566.4,183.7 L567.5,183.2 L568.7,182.7 L569.8,182.1 L570.9,181.7 L572.0,181.2 L573.2,180.7 L574.3,180.3 L575.4,179.8 L576.5,179.4 L577.7,179.0 L578.8,178.6 L579.9,178.1 L581.0,177.8 L582.2,177.4 L583.3,177.0 L584.4,176.6 L585.5,176.3 L586.7,175.9 L591.1,174.6 L595.5,173.3 L599.9,172.2 L604.2,171.1 L608.6,170.0 L613.0,169.1 L617.4,168.1 L621.8,167.3 L626.2,166.4 L630.6,165.6 L635.0,164.9 L639.4,164.1 L643.8,163.4 L648.2,162.7 L652.6,162.1 L657.0,161.4 L661.4,160.8 L665.8,160.2 L670.2,159.7 L674.6,159.1 L679.0,158.6 L683.4,158.0 L687.8,157.5 L692.2,157.0 L696.6,156.5 L701.0,156.1 L705.4,155.6 L709.8,155.2 L714.2,154.7 L718.6,154.3 L723.0,153.9 L727.4,153.5 L731.8,153.1 L736.2,152.7 L740.6,152.3 L745.0,151.9 L749.4,151.6 L753.8,151.2 L758.2,150.8 L762.6,150.5"/>
+<path class="k1" d="M530.4,245.0 L531.6,234.9 L532.7,227.6 L533.8,221.9 L534.9,217.2 L536.1,213.2 L537.2,209.8 L538.3,206.7 L539.4,204.0 L540.6,201.5 L541.7,199.2 L542.8,197.1 L543.9,195.2 L545.1,193.4 L546.2,191.7 L547.3,190.1 L548.4,188.6 L549.6,187.1 L550.7,185.8 L551.8,184.5 L552.9,183.3 L554.0,182.1 L555.2,181.0 L556.3,179.9 L557.4,178.9 L558.5,177.9 L559.7,176.9 L560.8,176.0 L561.9,175.1 L563.0,174.3 L564.2,173.4 L565.3,172.6 L566.4,171.8 L567.5,171.0 L568.7,170.3 L569.8,169.6 L570.9,168.9 L572.0,168.2 L573.2,167.5 L574.3,166.9 L575.4,166.2 L576.5,165.6 L577.7,165.0 L578.8,164.4 L579.9,163.8 L581.0,163.3 L582.2,162.7 L583.3,162.2 L584.4,161.6 L585.5,161.1 L586.7,160.6 L591.1,158.7 L595.5,156.9 L599.9,155.2 L604.2,153.6 L608.6,152.1 L613.0,150.7 L617.4,149.4 L621.8,148.1 L626.2,146.9 L630.6,145.7 L635.0,144.6 L639.4,143.6 L643.8,142.5 L648.2,141.5 L652.6,140.6 L657.0,139.7 L661.4,138.8 L665.8,137.9 L670.2,137.1 L674.6,136.3 L679.0,135.5 L683.4,134.7 L687.8,134.0 L692.2,133.3 L696.6,132.6 L701.0,131.9 L705.4,131.2 L709.8,130.6 L714.2,129.9 L718.6,129.3 L723.0,128.7 L727.4,128.1 L731.8,127.5 L736.2,127.0 L740.6,126.4 L745.0,125.9 L749.4,125.3 L753.8,124.8 L758.2,124.3 L762.6,123.8"/>
+<circle class="dot" cx="586.7" cy="160.8" r="3"/>
+<circle class="dot" cx="557.3" cy="175.1" r="3"/>
+<circle class="dot" cx="547.6" cy="198.2" r="3"/>
+<circle class="dot" cx="542.7" cy="199.3" r="3"/>
+<circle class="dot" cx="539.7" cy="200.0" r="3"/>
+<circle class="dot" cx="537.8" cy="210.5" r="3"/>
+<circle class="dot" cx="536.4" cy="216.6" r="3"/>
+<circle class="dot" cx="535.3" cy="216.8" r="3"/>
+<circle class="dot" cx="534.5" cy="217.9" r="3"/>
+<circle class="dot" cx="533.9" cy="219.0" r="3"/>
+<circle class="dot" cx="533.3" cy="223.3" r="3"/>
+<circle class="dot" cx="532.9" cy="225.2" r="3"/>
+<circle class="dot" cx="532.5" cy="227.8" r="3"/>
+<circle class="dot" cx="532.2" cy="227.9" r="3"/>
+<circle class="dot" cx="531.9" cy="229.1" r="3"/>
+<circle class="dot" cx="531.7" cy="229.2" r="3"/>
+<circle class="dot" cx="531.5" cy="234.6" r="3"/>
+<circle class="dot" cx="531.3" cy="234.8" r="3"/>
+<circle class="dot" cx="531.1" cy="235.2" r="3"/>
+<circle class="dot" cx="530.9" cy="235.9" r="3"/>
+<circle class="dot" cx="530.8" cy="236.3" r="3"/>
+<circle class="dot" cx="530.7" cy="237.6" r="3"/>
+<circle class="dot" cx="530.6" cy="237.8" r="3"/>
+<circle class="dot" cx="530.4" cy="238.2" r="3"/>
+<circle class="f1 ring" cx="762.6" cy="123.8" r="7"/>
+<text class="big num" x="760.615" y="196" text-anchor="end">657 m³/s</text>
+<text class="" x="760.615" y="213" text-anchor="end">with the chosen curve</text>
+<text class="b" x="679.327" y="238" text-anchor="middle">no data</text>
+<text class="num" x="530.346" y="263" text-anchor="middle">1</text>
+<text class="num" x="586.654" y="263" text-anchor="middle">25</text>
+<text class="num" x="645.308" y="263" text-anchor="middle">50</text>
+<text class="num" x="762.615" y="263" text-anchor="middle">100</text>
+<text class="" x="650" y="293" text-anchor="middle">once every … years</text>
+<text class="" x="502" y="320" text-anchor="start">the four put the hundred-year flood</text>
+<text class="" x="502" y="337" text-anchor="start">between 513 and 681 m³/s</text>
+<path class="arrow" d="M246,74 H272"/>
+<path class="arrow" d="M458,74 H484"/>
+</svg>
