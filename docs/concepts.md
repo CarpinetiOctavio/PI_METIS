@@ -10,15 +10,15 @@ METIS works on a series with one value per year, such as the year's highest rive
 
 **Stage 2 fits and ranks.** It fits twelve probability distributions, each with two to four estimation methods, measures how far each fit is from the data and ranks them from the smallest error. The expert chooses one, and METIS estimates the events from it. The thesis has a thirteenth distribution, [left out of v1](decisiones/decision074.md).
 
-The engine uses no AI. It applies published equations ([Stage 1](../.claude/rules/core/formulas-etapa1.md), [Stage 2](../.claude/rules/core/formulas-etapa2.md)), so every result can be traced to its calculation. It was designed for any continuous variable, but it has been compared with the thesis only on river flows.
+The engine uses no AI. It applies published equations ([Stage 1](../.claude/rules/core/formulas-etapa1.md), [Stage 2](../.claude/rules/core/formulas-etapa2.md)), and for each Stage 1 test METIS can show the calculation. It was designed for any natural variable that isn't symmetrical, but it has been compared with the thesis only on river flows.
 
 ## 2. The reference and which source prevails
 
-The reference is a 2010 thesis ([full citation](octavio-carpineti/README.md#where-the-detail-is)). It publishes the equations and, for nine gauging stations, the series and the results, but not the calculation.
+The reference is a 2010 thesis ([full citation](octavio-carpineti/README.md#where-the-detail-is)). It publishes the equations and, for nine gauging stations, the series (each year's highest daily average flow, not the peak) and the results, but not the calculation.
 
 **Which spreadsheet.** Several appear in the records, and they are not the same:
 
-- **The thesis spreadsheet**, used for its calculations. It was requested twice and [never received](autoria-y-aportes.md#part-2--reading-guide). When the other documents say "the spreadsheet", they mean this one.
+- **The thesis spreadsheet**, used for its calculations. It was requested twice and [never received](autoria-y-aportes.md#part-2--reading-guide). When the README and Octavio's part say "the spreadsheet", they mean this one.
 - **Received from one of the advisors, from other calculations.** One has the series that [the engine's tests](../backend/tests/unit/core/conftest.py) use; others, from another station, informed [two](decisiones/decision016.md) [decisions](decisiones/decision017.md).
 - **Transcriptions**, by Octavio, of [the series and results the thesis publishes](autoria-y-aportes-evidencia/README.md#transcription-of-the-hydrometric-information).
 - **An example of the Stage 2 outputs**, by Octavio [with Claude](autoria-y-aportes.md#theoretical-understanding--0804--16042026), made before the engine.

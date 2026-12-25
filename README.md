@@ -2,15 +2,15 @@
 
 METIS is a web application that helps an expert estimate, from past data, extreme events that may never have been recorded.
 
-**Its engine is domain-agnostic.** It was designed for any continuous variable that isn't symmetrical, such as rainfall, wind or river flow: [most values are moderate, and the few extreme ones are what matters](docs/octavio-carpineti/README.md#long-right-tail). From one value per year, it checks the data, fits [twelve probability distributions](docs/concepts.md#1-the-engine-and-its-two-stages) (curves that say how often to expect each value) and ranks them by how well they fit. The expert chooses one, and METIS estimates. It uses no AI, only published equations.
+**Its engine is domain-agnostic.** It was designed for any natural variable that isn't symmetrical, such as rainfall, wind or river flow: [most values are moderate, and the few extreme ones are what matters](docs/octavio-carpineti/README.md#long-right-tail). From one value per year, it checks the data, fits [twelve probability distributions](docs/concepts.md#1-the-engine-and-its-two-stages) (curves that say how often to expect each value) and ranks them by how well they fit. The expert chooses one, and METIS estimates. It uses no AI, only published equations.
 
 **Here it is applied to hydrology.** From a river's highest flow of each year, it estimates the flood expected, on average, once every hundred years: what a bridge has to withstand. That yearly series can be built from monthly or daily records, and [the year can start in any month](docs/decisiones/decision057.md), because wet seasons vary by region. Most equations come from a thesis, [without the spreadsheet](docs/concepts.md#2-the-reference-and-which-source-prevails) used for its calculations.
 
 [Designed for teaching and research](docs/autoria-y-aportes-evidencia/README.md#project-proposal), it began as the capstone project of two Information Systems Engineering students at the Universidad Católica de Córdoba (UCC), Argentina.
 
-![What METIS does, in three steps, on real data from one river station, Vado de Río Seco. Step 1, check the data: 24 bars, the highest flow of each year from 1938-39 to 1961-62; most are between 40 and 160 cubic meters per second and the highest is 458. Of eight tests, six pass and two do not; METIS warns and goes on. Step 2, fit and rank: twelve curves, ordered from the closest to the data to the farthest. METIS ranks them and the expert chooses one, here the first. Step 3, estimate: the four best curves start together and keep separating past 25 years, in a zone marked as having no data. For the hundred-year flood, the one expected, on average, once in one hundred years, the chosen curve gives 657 cubic meters per second; the four go from 513 to 681.](docs/figures/what-metis-does.svg)
+![What METIS does, in three steps, on real data from one river station, Vado de Río Seco. Step 1, check the data: 24 bars, the highest daily average flow of each year from 1938-39 to 1961-62; most are between 40 and 160 cubic meters per second and the highest is 458. Of eight tests, six pass and two do not; METIS warns and goes on. Step 2, fit and rank: twelve curves, ordered from the closest to the data to the farthest. METIS ranks them and the expert chooses one, here the first. Step 3, estimate: the four best curves start together and keep separating past 25 years, in a zone marked as having no data. For the hundred-year flood, the one expected, on average, once in one hundred years, the chosen curve gives 657 cubic meters per second; the four go from 513 to 681.](docs/figures/what-metis-does.svg)
 
-*The four best curves start together and keep separating where there are no data. The one chosen ranks first with a single parameter, which [counts in its favor](docs/octavio-carpineti/README.md#parsimony). With it, the thesis gives the same result; [in other cases it doesn't](#how-it-was-checked).*
+*The four best curves start together and keep separating where there are no data. The one chosen ranks first with a single parameter, which [counts in its favor](docs/octavio-carpineti/README.md#parsimony). With it, the thesis gives the same result; [in other cases it doesn't](#how-it-was-checked). Flows are daily averages, not peaks.*
 
 ## Who did what
 
@@ -24,10 +24,10 @@ Two documents go deeper:
 
 ## How it works
 
-- **Stage 1 checks the data.** [Eight statistical tests](docs/concepts.md#1-the-engine-and-its-two-stages) look for problems, such as a trend or a value far from the rest. METIS reports what they find and almost never stops.
+- **Stage 1 checks the data.** [Eight statistical tests](docs/concepts.md#1-the-engine-and-its-two-stages) look for problems, such as a trend or a value far from the rest. METIS can show each calculation, reports what they find and almost never stops.
 - **Stage 2 fits, ranks and estimates.** It fits each distribution in two to four ways, measures how far each fit is from the data and puts the smallest error first.
 
-Past the last recorded value, the data can't say which curve is right. [That is the expert's call](docs/octavio-carpineti/README.md#a-new-domain). Every result can be traced to its calculation.
+Past the last recorded value, the data can't say which curve is right. [That is the expert's call](docs/octavio-carpineti/README.md#a-new-domain).
 
 ## How it was checked
 
