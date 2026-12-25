@@ -150,6 +150,19 @@ determinable (Causa C) no son FAIL — son huecos de visibilidad sobre el
 cálculo interno del Excel de Facundo, documentados y escalados en
 `pendientes-facundo.md`.
 
+> **Corrección 24/12/2026:** con la tolerancia de este documento (±1 %) sí
+> hubo parámetros fuera, casi siempre registrados como INFO y no como
+> FAIL, sin que la causa A los explicara. Entre ellos: Generalizada
+> Exponencial por Momentos-L en las 9 estaciones (error de METIS,
+> corregido por DECISIÓN 069; λ sigue fuera de tolerancia); Generalizada
+> Exponencial por Momentos en est_02 a est_09 (el α publicado no cumple
+> IV-77: ver Q4 en `regresion-e2e-coreEstadistico/consolidacion-e2e.md`);
+> GVE por Momentos-L y por Momentos
+> (`docs/auditoria/fases/fase1-unitarias.md`, 3.12); y Log-Pearson III por
+> MV en est_02 (causa B). La comparación completa está en la sección
+> "parámetros y EEA" de cada
+> `regresion-e2e-coreEstadistico/est_0X-e2e.md`.
+
 Framework de causas: **A** = g-propagación DECISIÓN013 (ddof) — **B** =
 método iterativo converge a óptimo distinto sin causa conocida — **C** =
 EEA/cuantil diverge pese a parámetros casi idénticos, origen desconocido
@@ -176,6 +189,9 @@ recomendaría METIS frente al elegido por Facundo.
 | 09   | La Suela – Río La Suela           | **Bloqueado por contrato** — n=7<10, `CONTRACT_SERIES_TOO_SHORT`, único caso de bloqueo duro | No corre en el flujo real (por diseño) | Único pendiente de código de la estación (DECISIÓN025) ya resuelto |
 
 **Conclusión general:** de las 9, 2 sin ningún pendiente (est_02, est_06), 7 con pendientes de dominio (preguntas a Facundo) o de calidad de fuente de la tesis — ninguna con pendiente de código sin resolver, ninguna con FAIL de parámetro. Las 9 cierran en el criterio de fidelidad de implementación.
+
+> **Corrección 24/12/2026:** ver la nota sobre FAIL de parámetro en
+> "Estado real de las 9 estaciones".
 
 ## Archivos por estación y capa
 
@@ -289,7 +305,8 @@ Paso 6 — EEA:
   > **Corrección 24/12/2026:** gve/ml no es un caso de B. Momentos-L es un
   > método cerrado, sin iteración: no puede converger a otro óptimo
   > (`docs/auditoria/fases/fase1-unitarias.md`, 3.12, ya revisó esta
-  > clasificación). β coincide y α/ν no, sin causa conocida: queda como
+  > clasificación). β coincide a menos del 1 % en ocho estaciones (en
+  > est_01 difiere −5 %) y α y ν no, sin causa conocida: queda como
   > diferencia reconocida. Vale también para las filas "B" de GVE por ML
   > en las fichas, que no se editan. Un caso documentado de B es lp3/mv en
   > est_02.
@@ -334,6 +351,9 @@ en `pendientes-facundo.md`; estas no bloquean el commit porque no son
 fallas de fidelidad de implementación, son huecos de visibilidad sobre
 el cálculo interno del Excel de referencia, fuera del control de METIS.
 
+> **Corrección 24/12/2026:** ver la nota sobre FAIL de parámetro en
+> "Estado real de las 9 estaciones".
+
 **Pendiente, no bloqueante para este commit:** la verificación E2E
 (Fase 4) se ejecutó encadenando `ejecutar_etapa1()` + `ejecutar_etapa2()`
 manualmente en el script de auditoría, ya que `full_pipeline.py` /
@@ -354,8 +374,9 @@ una nueva auditoría de fidelidad.
   `full_pipeline.py`. Metodología (tolerancias, exclusiones, protocolo
   de 7 pasos) sin cambios — sigue vigente tal como se definió
   originalmente.
-- **24/12/2026** — Cuatro notas de corrección, sin modificar el texto
+- **24/12/2026** — Siete notas de corrección, sin modificar el texto
   original: rango real de la diferencia de α en Gen. Exponencial por
-  Momentos-L; la Causa D parte de una A, una B o una C, y la C tiene una
-  explicación reconstruida; la diferencia de g viene de la fórmula
-  (ddof), no de redondeo; gve/ml no es un caso de Causa B.
+  Momentos-L; sí hubo parámetros fuera de tolerancia sin causa A, con dos
+  notas más que remiten a esa; la Causa D parte de una A, una B o una C,
+  y la C tiene una explicación reconstruida; la diferencia de g viene de
+  la fórmula (ddof), no de redondeo; gve/ml no es un caso de Causa B.
