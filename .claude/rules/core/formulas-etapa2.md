@@ -327,6 +327,11 @@ ML (Momentos L): IV-83 a IV-88 — ver DECISIÓN 069 (docs/decisiones/decision06
   (mismo eje que DECISIÓN 060). En la práctica el método nunca devuelve
   un ajuste. Implementación: metis/core/etapa2/distributions/gen_exponencial.py::_momentos_l.
 
+  Nota 24/12/2026 (addendum a DECISIÓN 069): el lado derecho de IV-83 es L2/L1, con
+  L1 = media y L2 = 2·M̂(1) − media; no está probado que sea una errata. IV-78 escribe
+  la relación de IV-84 con −ψ(1). λ̂ < 0 siempre es consecuencia de la forma impresa. La
+  implementación no cambia.
+
 Cuantil:
   xT = -ln[1 - F(x)^(1/α)] / λ    (IV-89)
 

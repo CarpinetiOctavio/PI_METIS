@@ -363,6 +363,13 @@ reproducible contra los valores de referencia de Facundo en IV-77
 (Momentos) y en el signo de λ de IV-83/84 (Momentos-L), en más de una
 estación — ver pendientes-facundo.md.
 
+> **Addendum 24/12/2026:** este cierre no se sostuvo para Momentos-L. El
+> código usaba la media donde IV-83 pide M̂(1), y M̂(1) donde pide M̂(2):
+> era un error de METIS, no un pendiente de la tesis. Lo corrigió DECISIÓN
+> 069 (09/09/2026). El método corregido sigue la forma impresa, pero no
+> recupera parámetros conocidos: ver el addendum del 24/12/2026 en esa
+> decisión.
+
 ### 3.5 Normal
 Estado: CERRADO — FIEL A LA TESIS, sin hallazgos.
 IV-92 a IV-105 verificadas, incluidos los 6 coeficientes de la

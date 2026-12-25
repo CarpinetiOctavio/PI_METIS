@@ -15,8 +15,9 @@ maestría de Facundo Ganancias Martínez (fuente bibliográfica única para
 toda fórmula implementada). Incluye:
 - `fases/` — las cuatro fases formales de auditoría (fidelidad a la
   tesis, cableado/integración, testing, regresión E2E).
-- `regresion/` — verificación numérica contra el Excel de referencia de
-  Facundo, en tres capas complementarias que no se reemplazan entre sí:
+- `regresion/` — comparación numérica con los resultados que publica la
+  tesis para 9 estaciones (la planilla con la que se calcularon nunca se
+  recibió), en tres capas complementarias que no se reemplazan entre sí:
   `regresion-unitaria/` (fidelidad de fórmula aislada por estación),
   `regresion-pipeline/` (el orquestador real reproduce los valores
   correctos end-to-end) y `regresion-e2e-coreEstadistico/`
