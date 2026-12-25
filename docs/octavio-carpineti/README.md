@@ -36,7 +36,7 @@ That explained the engine to me. Where there are data, the curves stay closer to
 
 The thesis's error measure, which METIS uses, [charges for each extra parameter](../../backend/metis/core/etapa2/eea.py#L22). In the river series, the curve ranked first has only one. I later applied [the same idea](https://github.com/CarpinetiOctavio/stress-dw/blob/main/docs/concept-transfers/parsimony.md) where there are no curves: to a rule in my Data Warehouse that grew with every gap it closed.
 
-Neither idea is only about hydrology: the domain changes, the mathematics doesn't. That same month, [the project proposal](../autoria-y-aportes-evidencia/README.md#project-proposal) described domain-agnostic software. So far I have compared it only on river flows.
+Neither idea is only about hydrology: the domain changes, the mathematics doesn't. In April, [the project proposal](../autoria-y-aportes-evidencia/README.md#project-proposal) described domain-agnostic software. So far I have compared it only on river flows.
 
 ## Asking
 
