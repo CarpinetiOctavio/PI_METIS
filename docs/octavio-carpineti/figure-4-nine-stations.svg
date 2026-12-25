@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410" role="img" aria-labelledby="t d">
+<title id="t">One parameter at the nine stations, before and after the correction</title>
+<desc id="d">One parameter at nine stations. Before the correction it was between 18% and 71% below the value in the thesis: station 1, 0.299 against 0.79, station 2, 0.343 against 0.80, station 3, 0.246 against 0.84, station 4, 0.322 against 0.80, station 5, 0.238 against 0.82, station 6, 0.402 against 0.78, station 7, 0.443 against 0.76, station 8, 0.433 against 0.76, station 9, 0.581 against 0.71. After the correction it is within 0.5% of the thesis at all nine.</desc>
+<style>
+  svg { --surface: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --grid: #e4e3df; --mute: #b9b7b0; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #0d1117; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --mute: #6b6962; --s1: #3987e5; --s2: #d95926; --s3: #199e70; }
+  }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--ink2); }
+  .ink { fill: var(--ink); } .h { fill: var(--ink); font-weight: 600; font-size: 14px; } .b { fill: var(--ink); font-weight: 600; }
+  .big { fill: var(--ink); font-weight: 600; font-size: 20px; } .num { font-variant-numeric: tabular-nums; }
+  .bg { fill: var(--surface); } .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--ink2); stroke-width: 1; }
+  .box { fill: none; stroke: var(--ink2); stroke-width: 1.5; } .box1 { fill: none; stroke: var(--s1); stroke-width: 2; }
+  .miss { fill: none; stroke: var(--s2); stroke-width: 2; stroke-dasharray: 6 4; }
+  .f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); } .fm { fill: var(--mute); }
+  .k1 { stroke: var(--s1); } .k2 { stroke: var(--s2); } .km { stroke: var(--mute); } .k1, .k2, .km { stroke-width: 2; fill: none; }
+  .ring { stroke: var(--surface); stroke-width: 2; } .tick { stroke: var(--ink); stroke-width: 2.5; }
+  .link { stroke: var(--mute); stroke-width: 1.5; } .arrow { stroke: var(--ink2); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker></defs>
+<rect class="bg" x="0" y="0" width="800" height="410" rx="6"/>
+<text class="h" x="20" y="26" text-anchor="start">One wrong average moved the parameter at all nine stations</text>
+<text class="" x="20" y="45" text-anchor="start">value of the parameter: before the correction, in the thesis, and corrected</text>
+<circle class="f2" cx="26" cy="70" r="5"/>
+<text class="" x="38" y="74.5" text-anchor="start">before</text>
+<line class="tick" x1="104" y1="62" x2="104" y2="78"/>
+<text class="" x="114" y="74.5" text-anchor="start">thesis</text>
+<circle class="f3" cx="178" cy="70" r="5"/>
+<text class="" x="190" y="74.5" text-anchor="start">corrected</text>
+<text class="" x="690" y="92" text-anchor="end">before</text>
+<text class="" x="780" y="92" text-anchor="end">corrected</text>
+<text class="ink" x="780" y="74.5" text-anchor="end">difference from the thesis</text>
+<line class="grid" x1="96" y1="100" x2="96" y2="362"/>
+<text class="num" x="96" y="382" text-anchor="middle">0.2</text>
+<line class="grid" x1="238.857" y1="100" x2="238.857" y2="362"/>
+<text class="num" x="238.857" y="382" text-anchor="middle">0.4</text>
+<line class="grid" x1="381.714" y1="100" x2="381.714" y2="362"/>
+<text class="num" x="381.714" y="382" text-anchor="middle">0.6</text>
+<line class="grid" x1="524.571" y1="100" x2="524.571" y2="362"/>
+<text class="num" x="524.571" y="382" text-anchor="middle">0.8</text>
+<text class="ink" x="20" y="121.5" text-anchor="start">Station 1</text>
+<line class="link" x1="166.714" y1="117" x2="519.554" y2="117"/>
+<circle class="f2 ring" cx="166.714" cy="117" r="6"/>
+<circle class="f3 ring" cx="519.554" cy="117" r="6"/>
+<line class="tick" x1="517.429" y1="107" x2="517.429" y2="127"/>
+<text class="num" x="690" y="121.5" text-anchor="end">−62%</text>
+<text class="num" x="780" y="121.5" text-anchor="end">+0.38%</text>
+<text class="ink" x="20" y="150" text-anchor="start">Station 2</text>
+<line class="link" x1="198.143" y1="145.5" x2="521.773" y2="145.5"/>
+<circle class="f2 ring" cx="198.143" cy="145.5" r="6"/>
+<circle class="f3 ring" cx="521.773" cy="145.5" r="6"/>
+<line class="tick" x1="524.571" y1="135.5" x2="524.571" y2="155.5"/>
+<text class="num" x="690" y="150" text-anchor="end">−57%</text>
+<text class="num" x="780" y="150" text-anchor="end">−0.49%</text>
+<text class="ink" x="20" y="178.5" text-anchor="start">Station 3</text>
+<line class="link" x1="128.857" y1="174" x2="550.745" y2="174"/>
+<circle class="f2 ring" cx="128.857" cy="174" r="6"/>
+<circle class="f3 ring" cx="550.745" cy="174" r="6"/>
+<line class="tick" x1="553.143" y1="164" x2="553.143" y2="184"/>
+<text class="num" x="690" y="178.5" text-anchor="end">−71%</text>
+<text class="num" x="780" y="178.5" text-anchor="end">−0.40%</text>
+<text class="ink" x="20" y="207" text-anchor="start">Station 4</text>
+<line class="link" x1="183.143" y1="202.5" x2="521.796" y2="202.5"/>
+<circle class="f2 ring" cx="183.143" cy="202.5" r="6"/>
+<circle class="f3 ring" cx="521.796" cy="202.5" r="6"/>
+<line class="tick" x1="524.571" y1="192.5" x2="524.571" y2="212.5"/>
+<text class="num" x="690" y="207" text-anchor="end">−60%</text>
+<text class="num" x="780" y="207" text-anchor="end">−0.49%</text>
+<text class="ink" x="20" y="235.5" text-anchor="start">Station 5</text>
+<line class="link" x1="123.143" y1="231" x2="539.584" y2="231"/>
+<circle class="f2 ring" cx="123.143" cy="231" r="6"/>
+<circle class="f3 ring" cx="539.584" cy="231" r="6"/>
+<line class="tick" x1="538.857" y1="221" x2="538.857" y2="241"/>
+<text class="num" x="690" y="235.5" text-anchor="end">−71%</text>
+<text class="num" x="780" y="235.5" text-anchor="end">+0.12%</text>
+<text class="ink" x="20" y="264" text-anchor="start">Station 6</text>
+<line class="link" x1="240.286" y1="259.5" x2="508.361" y2="259.5"/>
+<circle class="f2 ring" cx="240.286" cy="259.5" r="6"/>
+<circle class="f3 ring" cx="508.361" cy="259.5" r="6"/>
+<line class="tick" x1="510.286" y1="249.5" x2="510.286" y2="269.5"/>
+<text class="num" x="690" y="264" text-anchor="end">−48%</text>
+<text class="num" x="780" y="264" text-anchor="end">−0.35%</text>
+<text class="ink" x="20" y="292.5" text-anchor="start">Station 7</text>
+<line class="link" x1="269.571" y1="288" x2="496.149" y2="288"/>
+<circle class="f2 ring" cx="269.571" cy="288" r="6"/>
+<circle class="f3 ring" cx="496.149" cy="288" r="6"/>
+<line class="tick" x1="496" y1="278" x2="496" y2="298"/>
+<text class="num" x="690" y="292.5" text-anchor="end">−42%</text>
+<text class="num" x="780" y="292.5" text-anchor="end">+0.03%</text>
+<text class="ink" x="20" y="321" text-anchor="start">Station 8</text>
+<line class="link" x1="262.429" y1="316.5" x2="498.336" y2="316.5"/>
+<circle class="f2 ring" cx="262.429" cy="316.5" r="6"/>
+<circle class="f3 ring" cx="498.336" cy="316.5" r="6"/>
+<line class="tick" x1="496" y1="306.5" x2="496" y2="326.5"/>
+<text class="num" x="690" y="321" text-anchor="end">−43%</text>
+<text class="num" x="780" y="321" text-anchor="end">+0.43%</text>
+<text class="ink" x="20" y="349.5" text-anchor="start">Station 9</text>
+<line class="link" x1="368.143" y1="345" x2="461.532" y2="345"/>
+<circle class="f2 ring" cx="368.143" cy="345" r="6"/>
+<circle class="f3 ring" cx="461.532" cy="345" r="6"/>
+<line class="tick" x1="460.286" y1="335" x2="460.286" y2="355"/>
+<text class="num" x="690" y="349.5" text-anchor="end">−18%</text>
+<text class="num" x="780" y="349.5" text-anchor="end">+0.25%</text>
+</svg>
