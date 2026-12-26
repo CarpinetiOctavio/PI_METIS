@@ -553,7 +553,7 @@ numéricamente al 0.05% para todos los T=2,5,10,20,25,50,100.
 La columna 'GVE MV' no es reproducible con ningún parámetro GVE de est_04.
 METIS calcula correctamente ambas distribuciones.
 Pregunta: ¿Podés verificar la tabla de cuantiles de est_04 en tu planilla
-original? Las dos columnas parecen estar intercambiadas.
+original? Las dos columnas parecen estar intercambiadas. **NOTA 25/12/2026:** lo están. Ver `docs/auditoria/hallazgos/hallazgo-ut-planilla-causa-c.md`, sección 9.
 
 **NOTA 10/07/2026:** los parámetros GVE MV citados acá (nu=13.995,
 alpha=10.610, beta=-0.312) no coinciden con los de est_05 (Piedra
