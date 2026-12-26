@@ -258,6 +258,14 @@ el dato de que la columna "GVE MV" tampoco es autoconsistente con el
 cálculo directo, ampliando la sospecha más allá de un simple intercambio
 de columnas.**
 
+> **Corrección 25/12/2026:** esa columna sí existe. Las dos están
+> intercambiadas: la rotulada "GVE MV" tiene los cuantiles de LP3
+> Indirecto, calculados con la U_T de la planilla. Contra ella, METIS
+> difiere 40,2 % en T = 100 (168,25 contra 120,01), por la Causa C. Vale
+> también para los cuantiles de las secciones 5 y 6. Ver
+> [hallazgo-ut-planilla-causa-c.md](../../hallazgos/hallazgo-ut-planilla-causa-c.md),
+> sección 9.
+
 **D. Generalizada Exponencial Momentos — parámetros de tesis
 internamente inconsistentes con el CV de su propia serie (6ª
 confirmación del mismo patrón, verificado con cálculo exacto).**

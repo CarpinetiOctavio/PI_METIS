@@ -371,6 +371,10 @@ que la columna rotulada "GVE MV" de la misma tabla diverge de ese mismo cálculo
 -7.9% y +9.9%. ¿Las dos columnas de esa tabla están intercambiadas, o corresponden a
 corridas distintas que no quedaron correctamente identificadas en el documento final?
 
+> **Corrección 25/12/2026:** están intercambiadas. La rotulada "GVE MV" tiene los cuantiles de LP3 Indirecto,
+> calculados con la U_T de la planilla. Vale también para las demás menciones a las columnas de est_04 en este
+> documento. Ver [hallazgo-ut-planilla-causa-c.md](../../hallazgos/hallazgo-ut-planilla-causa-c.md), sección 9.
+
 **Q15 — Discrepancia de datos base en est_01.**
 La media que surge de sumar los 40 valores de la serie transcripta en la ficha de Alpa
 Corral (144.375) no coincide con la media que la misma ficha reporta en su propia tabla de
