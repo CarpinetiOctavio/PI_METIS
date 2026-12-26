@@ -78,17 +78,17 @@ At [one station](../auditoria/regresion/regresion-e2e-coreEstadistico/est_03-e2e
 
 ## The one that got past me
 
-**My mistake.** In one method, the code used one average where the equation calls for another. One parameter was between 18% and 71% below the thesis's at all nine stations. I [recorded it](../auditoria/fases/fase1-unitarias.md) as a question about the thesis: the easy excuse.
+**My mistake.** In one method, the code used one average where the equation calls for another. One parameter was between 18% and 71% below the thesis's at all nine stations. I [recorded it](../auditoria/fases/fase1-unitarias.md) as a question about the thesis: the easy excuse. Both Claude sessions had passed it, and I gave that too much weight.
 
-In September, Claude Chat tested the method on data with known parameters, and it didn't recover them. I corrected the averages and stopped using an equation that, as printed, does not give the thesis's values. The difference dropped below 0.5%. But that was not enough: the method still doesn't recover known parameters. METIS returns "not applicable": its second parameter comes out negative, as in the thesis, which makes [the distribution invalid](../decisiones/decision069.md). The ranking of distributions did not change.
+In September, Claude Chat tested the method on data with known parameters, and it didn't recover them. I corrected the averages and stopped using an equation that, as printed, does not give the thesis's values. The difference dropped below 0.5%. But that was not enough: the method still doesn't recover known parameters. METIS returns "not applicable": its second parameter comes out negative, as in the thesis (though with a different value), which makes [the distribution invalid](../decisiones/decision069.md). The ranking of distributions did not change.
 
-**What I learned.** Checking my own work first was already my rule, and it wasn't enough. Today, before saying the reference is wrong, I try to knock down my own hypothesis: I test my calculation on a case whose result I already know, and look for what else could explain the difference.
+**What I learned.** Checking my own work first was already my rule, and it wasn't enough. Today, before saying the reference is wrong, I try to knock down my own hypothesis: I test my calculation on a case whose result I already know, and look for what else could explain the difference. The same goes for AI: two sessions agreeing isn't proof. In my next project, I [fixed the criteria before seeing the results](https://github.com/CarpinetiOctavio/stress-dw/blob/main/docs/explainers/how-it-was-evaluated.md) and tested their wording on fresh sessions, against an answer key.
 
 ![One parameter at nine stations. Before the correction it was between 18% and 71% below the value in the thesis: station 1, 0.299 against 0.79, station 2, 0.343 against 0.80, station 3, 0.246 against 0.84, station 4, 0.322 against 0.80, station 5, 0.238 against 0.82, station 6, 0.402 against 0.78, station 7, 0.443 against 0.76, station 8, 0.433 against 0.76, station 9, 0.581 against 0.71. After the correction it is within 0.5% of the thesis at all nine.](figure-4-nine-stations.svg)
 
 ## What I would do differently
 
-I would automate the comparison with the nine stations: it is documented, but doesn't run automatically on every change. I would make smaller commits: [the one on 18 July](https://github.com/CarpinetiOctavio/PI_METIS/commit/5e9edaf6a51a5cfe4a9f87d027b83f8c5eada394) touched 138 files and bundled a month of work.
+I would automate the comparison with the nine stations: it is documented, but doesn't run automatically on every change. I kept those tests waiting for the original spreadsheet, when the published results, transcribed by July, were enough. A version based on them is planned for v2. I would make smaller commits: [the one on 18 July](https://github.com/CarpinetiOctavio/PI_METIS/commit/5e9edaf6a51a5cfe4a9f87d027b83f8c5eada394) touched 138 files and bundled a month of work.
 
 ## Where the detail is
 
