@@ -14,9 +14,9 @@ METIS is a web application that helps an expert estimate, from past data, extrem
 
 ## Who did what
 
-Both authors worked on METIS as research assistants at UCC. Kevin finished with v1; Octavio will finish with v2.
+Both authors worked on METIS as research assistants at UCC. Kevin graduated by presenting v1; Octavio will graduate by presenting v2.
 
-- **Octavio Carpineti, on v1 from March to 9 September 2026,** when he left on exchange: requirements (March–May); the initial infrastructure (May–July): repository, database and API structure, CI, a first version of the login, and arranging the server environment with the university's IT department; the statistical engine (May) and its audit against the thesis (June–July), with corrections until September. He will present v2 to graduate.
+- **Octavio Carpineti, on v1 from March to 9 September 2026,** when he left on exchange: requirements (March–May); the initial infrastructure (May–July): repository, database and API structure, CI, a first version of the login, and arranging the server environment with the university's IT department; the statistical engine (May) and its audit against the thesis (June–July), with corrections until September.
 - **Kevin Massholder, in this repository from 22 July to November 2026:** frontend and software quality (from July); later development of the requirements (August) and of the backend (from 31 July); and deployment (October–November). From 9 September, development was in his charge, up to v1. Earlier, from April to June, he built a separate prototype of the first stage.
 
 **How AI was used.** Claude wrote all the code for both and helped write the requirements, documents and this page ([signed declaration](docs/autoria-y-aportes.md#part-7--use-of-ai)); each decided what to build and reviewed the result. In the audit, Octavio mediated between [two Claude sessions](docs/concepts.md#5-how-ai-was-used), one on the theory and one on the code: he sought each view separately, challenged both and decided every fix. [One error](#how-it-was-checked) got past him and both sessions.
