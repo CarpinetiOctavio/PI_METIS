@@ -18,7 +18,7 @@ The [shared document](../autoria-y-aportes.md) establishes who did what, with it
 
 **[How I used AI.](../concepts.md#5-how-ai-was-used)** Through [two routes](../autoria-y-aportes.md#part-7--use-of-ai): Claude Chat recalculated separately; Claude Code implemented and ran the real engine. Both are from the same model family, so their agreement was not enough.
 
-![Two paths start from the same data and the same equations, both published in the thesis. The path of the thesis goes through a spreadsheet that was never received and ends in the published results. The other path goes through METIS and ends in the METIS results. The two results are compared.](figure-1-two-paths.svg)
+![Two paths start from the same data and the same equations, both published in the thesis. The path of the thesis goes through a spreadsheet that was never received and ends in the published results. The other path goes through METIS and ends in the METIS results. The two results are compared.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-1-two-paths.svg)
 
 ## A new domain
 
@@ -26,13 +26,13 @@ I study information systems engineering; hydrology was completely new to me. In 
 
 <a name="long-right-tail"></a>What made it click was [the long right tail](../autoria-y-aportes-evidencia/entendimiento-teorico-v3_2026-04-12.pdf). People's heights are symmetrical: far above the average is as rare as far below. A river's yearly maximum isn't: it can't go below zero, but has no clear ceiling. Most years are moderate; the few extreme ones are what a bridge has to withstand. Many classical methods assume a normal distribution, which is symmetrical, so they fall short exactly there. In [one series](../auditoria/regresion/regresion-pipeline/est_02_vado_rio_seco_rioBarrancas-pipeline.md), the highest daily average in 24 years was 458 m³/s; a normal distribution expects that less than once in 500.
 
-![Two curves side by side. Left, people's heights, an illustrative curve: symmetrical around 175 centimeters, so 165 and 185 are equally rare. Right, the highest daily average flow of each year in a river, 24 real years at Vado de Río Seco, one dot per year: most years are between 40 and 160 cubic meters per second, a few are above 240 and the highest is 458. The curve, one of the four METIS ranks highest, starts at zero, peaks early and stretches to the right in a long tail. Past 458 there are no data, and that is where design events live: the hundred-year event is between 513 and 681, depending on which of the four is chosen.](figure-5-long-right-tail.svg)
+![Two curves side by side. Left, people's heights, an illustrative curve: symmetrical around 175 centimeters, so 165 and 185 are equally rare. Right, the highest daily average flow of each year in a river, 24 real years at Vado de Río Seco, one dot per year: most years are between 40 and 160 cubic meters per second, a few are above 240 and the highest is 458. The curve, one of the four METIS ranks highest, starts at zero, peaks early and stretches to the right in a long tail. Past 458 there are no data, and that is where design events live: the hundred-year event is between 513 and 681, depending on which of the four is chosen.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-5-long-right-tail.svg)
 
 That explained the engine to me. Where there are data, the curves stay closer together; past the last point, they keep separating. In that series, METIS's four best-ranked distributions put the hundred-year event between 513 and 681. The data can't settle which is right, so the expert decides.
 
 <a name="parsimony"></a>The other click was parsimony. One of my advisors showed it to me with two points and four curves. A good fit isn't enough, because the answer is needed where there are no data: a curve with more parameters can follow the points closely, noise included, and go anywhere past the last one. Data science calls it [overfitting](https://github.com/CarpinetiOctavio/stress-dw/blob/main/docs/concept-transfers/overfitting.md).
 
-![Four curves pass exactly through the same two points: a straight line, with 2 parameters, a quadratic, with 3, a cubic, with 4, and a degree 5 polynomial, with 6. All four have zero error on the data. Past the last point, where there are no data, they separate, and at the right edge, the more parameters, the further from the straight line.](figure-6-same-two-points.svg)
+![Four curves pass exactly through the same two points: a straight line, with 2 parameters, a quadratic, with 3, a cubic, with 4, and a degree 5 polynomial, with 6. All four have zero error on the data. Past the last point, where there are no data, they separate, and at the right edge, the more parameters, the further from the straight line.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-6-same-two-points.svg)
 
 The thesis's error measure, which METIS uses, [charges for each extra parameter](../../backend/metis/core/etapa2/eea.py#L22). In the river series, the curve ranked first has only one. I later applied [the same idea](https://github.com/CarpinetiOctavio/stress-dw/blob/main/docs/concept-transfers/parsimony.md) where there are no curves: to a rule in my Data Warehouse that grew with every gap it closed.
 
@@ -62,7 +62,7 @@ I detected it by understanding which split each test needs, not by comparing. I 
 
 **What I learned.** Verifying each part does not verify the whole.
 
-![The same 24-year series of yearly maximum flow, split two ways. Top: the split the test needs, 12 years and 12 years, with means of 104 and 182 cubic meters per second. The test gives minus 1.76 and passes, as in the thesis. Bottom: the split the code passed, 14 years against 7, with 3 years unused and means of 96 and 244. The test gives minus 3.24 and fails.](figure-2-one-series-two-splits.svg)
+![The same 24-year series of yearly maximum flow, split two ways. Top: the split the test needs, 12 years and 12 years, with means of 104 and 182 cubic meters per second. The test gives minus 1.76 and passes, as in the thesis. Bottom: the split the code passed, 14 years against 7, with 3 years unused and means of 96 and 244. The test gives minus 3.24 and fails.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-2-one-series-two-splits.svg)
 
 ## Classifying each difference
 
@@ -74,7 +74,7 @@ C had to be the last option. More than once the AI concluded that the thesis was
 
 At [one station](../auditoria/regresion/regresion-e2e-coreEstadistico/est_03-e2e.md), the hundred-year event differed by 54%. With the thesis's parameters it only dropped to 51%: almost all of it was C. In July I [closed it without choosing](../auditoria/regresion/regresion-e2e-coreEstadistico/consolidacion-e2e.md) between an error in METIS and one in the spreadsheet. In October Kevin, with Claude, [found the explanation](../auditoria/hallazgos/hallazgo-ut-planilla-causa-c.md): an error in the spreadsheet. It is a reconstruction: the spreadsheet was not kept.
 
-![A decision tree for a difference from the thesis. Is it an error in METIS? If yes, fix METIS. If no: do the parameters match? If yes, cause C, no known cause. If no: does skewness explain it? If yes, cause A, the parameters arrive different. If no: does the method try and correct? If yes, cause B, it reached another solution. If no, it is acknowledged, with no known cause. Cause D is marked apart, over C, A and B: any of them, so large that it changes the order the expert sees.](figure-3-four-causes.svg)
+![A decision tree for a difference from the thesis. Is it an error in METIS? If yes, fix METIS. If no: do the parameters match? If yes, cause C, no known cause. If no: does skewness explain it? If yes, cause A, the parameters arrive different. If no: does the method try and correct? If yes, cause B, it reached another solution. If no, it is acknowledged, with no known cause. Cause D is marked apart, over C, A and B: any of them, so large that it changes the order the expert sees.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-3-four-causes.svg)
 
 ## The one that got past me
 
@@ -84,7 +84,7 @@ In September, Claude Chat tested the method on data with known parameters, and i
 
 **What I learned.** Checking my own work first was already my rule, and it wasn't enough. Today, before saying the reference is wrong, I try to knock down my own hypothesis: I test my calculation on a case whose result I already know, and look for what else could explain the difference. The same goes for AI: two sessions agreeing isn't proof. In my next project, I [fixed the criteria before seeing the results](https://github.com/CarpinetiOctavio/stress-dw/blob/main/docs/explainers/how-it-was-evaluated.md) and tested their wording on fresh sessions, against an answer key.
 
-![One parameter at nine stations. Before the correction it was between 18% and 71% below the value in the thesis: station 1, 0.299 against 0.79, station 2, 0.343 against 0.80, station 3, 0.246 against 0.84, station 4, 0.322 against 0.80, station 5, 0.238 against 0.82, station 6, 0.402 against 0.78, station 7, 0.443 against 0.76, station 8, 0.433 against 0.76, station 9, 0.581 against 0.71. After the correction it is within 0.5% of the thesis at all nine.](figure-4-nine-stations.svg)
+![One parameter at nine stations. Before the correction it was between 18% and 71% below the value in the thesis: station 1, 0.299 against 0.79, station 2, 0.343 against 0.80, station 3, 0.246 against 0.84, station 4, 0.322 against 0.80, station 5, 0.238 against 0.82, station 6, 0.402 against 0.78, station 7, 0.443 against 0.76, station 8, 0.433 against 0.76, station 9, 0.581 against 0.71. After the correction it is within 0.5% of the thesis at all nine.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-4-nine-stations.svg)
 
 ## What I would do differently
 
