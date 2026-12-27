@@ -505,7 +505,7 @@ Momentos: el polinomio IV-203/204 en sí reproduce exacto los
 coeficientes de la tesis (confirmado coeficiente por coeficiente en
 las dos ramas); el β de referencia de Facundo no es reproducible con
 ninguna variante de g conocida en ninguna estación auditada —
-pendiente Facundo, no bug de `_beta_from_g`.
+pendiente Facundo, no bug de `_beta_from_g`. **NOTA 27/12/2026:** IV-203, IV-205 e IV-229 se corrigieron, y el β de est_02 sí se reproduce: ver [DECISIÓN 086](../../decisiones/decision086.md).
 
 Cableado: `_skewness` reimplementada localmente (verificado
 bit-idéntico a `descriptive.py` en 2000 pruebas aleatorias, diferencia
