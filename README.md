@@ -19,7 +19,7 @@ Both authors worked on METIS as research assistants at UCC. Kevin graduated by p
 - **Octavio Carpineti, on v1 from March to 9 September 2026,** when he left on exchange: requirements (March–May); the initial infrastructure (May–July): repository, database and API structure, CI, a first version of the login, and arranging the server environment with the university's IT department; the statistical engine (May) and its audit against the thesis (June–July), with corrections until September.
 - **Kevin Massholder, in this repository from 22 July to November 2026:** frontend and software quality (from July); later development of the requirements (August) and of the backend (from 31 July); and deployment (October–November). From 9 September, development was in his charge, up to v1. Earlier, from April to June, he built a separate prototype of the first stage.
 
-**How AI was used.** Each author decided what to build in his part, directed the work and reviewed the results; Claude wrote all the code and helped write the requirements, documents and this page ([signed declaration](docs/autoria-y-aportes.md#part-7--use-of-ai)). In the audit, Octavio mediated between [two Claude sessions](docs/concepts.md#5-how-ai-was-used), one on the theory and one on the code: he sought each view separately, challenged both and decided every fix. Their agreement wasn't proof: [one error](#how-it-was-checked) got past him and both sessions.
+**How AI was used.** Each author decided what to build in his part, directed the work and reviewed the results; Claude wrote all the code and helped write the requirements, documents and this page ([signed declaration](docs/autoria-y-aportes.md#part-7--use-of-ai)). In the audit, Octavio mediated between [two Claude sessions](docs/concepts.md#5-how-ai-was-used), one on the theory and one on the code: he sought each view separately, challenged both and decided every fix. Their agreement wasn't proof: [some errors](docs/octavio-carpineti/README.md#what-i-would-do-differently) got past him and both sessions.
 
 Two documents go deeper:
 
@@ -60,6 +60,7 @@ On every push to `staging` and `main`, [the CI](.github/workflows/ci.yml) runs t
 - METIS gives a single value for each event, [without a confidence band](docs/calidad/trazabilidad.md).
 - The engine has been compared with the thesis only on river flows and on [five of its eight tests](docs/concepts.md#2-the-reference-and-which-source-prevails), and the comparison [doesn't run automatically](docs/octavio-carpineti/README.md#what-i-would-do-differently).
 - Some differences [still have no known cause](docs/auditoria/fases/fase1-unitarias.md#312-gve-general-de-valores-extremos).
+- One method, the indirect one of log-Pearson III, follows an equation of the thesis that loses a sign: at seven of the nine stations it overestimates large floods, and at one it ranks first. [The correction is planned for v2](docs/decisiones/decision086.md), once the advisors confirm it.
 - The thesis has a thirteenth distribution, [left out of v1](docs/decisiones/decision074.md) until its equations are checked against another source.
 - The interface and most project records are in Spanish.
 
