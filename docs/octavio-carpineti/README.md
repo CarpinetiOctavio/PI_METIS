@@ -16,7 +16,9 @@ The [shared document](../autoria-y-aportes.md) establishes who did what, with it
 
 **[Reverse engineering and verification.](../concepts.md#3-reverse-engineering-and-verification)** Reverse engineering is working out how a result was reached without having the calculation: the thesis spreadsheet was never received. METIS was built from the equations; this was to verify it. Faced with a difference, I first had to rule out my own error, then try to work out, from the published numbers, how they had been calculated. If I couldn't, I wrote that down.
 
-**[How I used AI.](../concepts.md#5-how-ai-was-used)** Through [two routes](../autoria-y-aportes.md#part-7--use-of-ai): Claude Chat recalculated separately; Claude Code implemented and ran the real engine. Both are from the same model family, so their agreement was not enough.
+**[How I used AI.](../concepts.md#5-how-ai-was-used)** Through [two routes](../autoria-y-aportes.md#part-7--use-of-ai): Claude Chat recalculated separately; Claude Code wrote the code and ran the real engine. Both are from the same model family, so their agreement was not enough.
+
+**How I reviewed the code.** I followed each calculation through the functions and checked that each one received the right parameter. For the equations I used our transcription of the thesis, checked beforehand with Claude. As the engine grew, I could no longer trace all of it, so I relied on the results. That had a cost: a mistake in the transcription could get past my review. Comparing with the thesis's results exposed [two](../decisiones/decision014.md) [such mistakes](../decisiones/decision015.md).
 
 ![Two paths start from the same data and the same equations, both published in the thesis. The path of the thesis goes through a spreadsheet that was never received and ends in the published results. The other path goes through METIS and ends in the METIS results. The two results are compared.](https://cdn.jsdelivr.net/gh/CarpinetiOctavio/PI_METIS@95fc77b04380849927799298e5dc7d8e7cd9bd8a/docs/octavio-carpineti/figure-1-two-paths.svg)
 
@@ -44,11 +46,11 @@ Three tests check whether the data in a series share the same origin, and one of
 
 ## No longer comparing the engine with itself
 
-**My mistake.** In May I wrote tests with a series from one of my advisors. For most expected values I used the engine's own results.
+**My mistake.** In May I had Claude write tests with a series from one of my advisors. Most expected values were the engine's own results, and I let them stay.
 
 In July, [17 of those tests](../auditoria/fases/fase3-testing.md) were failing. In 16 the test was wrong: 13 still used the skewness formula the engine had in May, corrected in June. The other was left unresolved: it pointed to a wrongly transcribed equation in the engine. I [corrected it in September](../decisiones/decision068.md), but the method still doesn't recover the parameter, and that distribution was left out of v1.
 
-I had noticed earlier, when adding tests: I had nothing to compare against. I looked for the results in the thesis and [compared](../auditoria/regresion) the first station in June and all nine in July. [Gemini had miscopied values](../autoria-y-aportes.md#part-7--use-of-ai) from the tables, so I verified them one by one.
+I had noticed earlier: for most distributions I had the series, but no results to compare with. In June Claude gave the go-ahead to commit, and I insisted on comparing with the thesis first. I [compared](../auditoria/regresion) the first station in June and all nine in July, and [the four causes below](#classifying-each-difference) came out of that. It was needed: in one method, [the test expected](../auditoria/fases/fase3-testing.md) a hundred-year value of 188; with the thesis's equation, it is 95. [The comparison exposed it](../decisiones/decision015.md). [Gemini had miscopied values](../autoria-y-aportes.md#part-7--use-of-ai) from the tables, so I verified them one by one.
 
 **What I learned.** That the engine returns a result only proves that it can return one, not that it is correct.
 
@@ -56,7 +58,7 @@ I had noticed earlier, when adding tests: I had nothing to compare against. I lo
 
 **My mistake.** I gave Student's t-test, which compares the two halves of a series, a split meant for another test: the function was right, what it received was not.
 
-In [a 24-year series](../auditoria/fases/fase2-cableado.md), halves gave −1.76 and the series passed, as in the thesis; 14 years against 7 gave −3.24, and it failed.
+In [a 24-year series](../auditoria/fases/fase2-cableado.md), halves gave −1.76 and the series passed, as in the thesis; 14 years against 7 gave −3.24, and it failed. In June I had recorded this test as matching the thesis: the function had been checked on its own, not inside the full run.
 
 I detected it by understanding which split each test needs, not by comparing. I corrected it and reviewed how the parts connected.
 
