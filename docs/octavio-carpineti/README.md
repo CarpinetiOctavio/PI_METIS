@@ -90,7 +90,7 @@ In September, Claude Chat tested the method on data with known parameters, and i
 
 ## What I would do differently
 
-I would automate the comparison with the nine stations: it is documented, but doesn't run automatically on every change. I kept those tests waiting for the original spreadsheet, when the published results, transcribed by July, were enough. A version based on them is planned for v2. I would make smaller commits: [the one on 18 July](https://github.com/CarpinetiOctavio/PI_METIS/commit/5e9edaf6a51a5cfe4a9f87d027b83f8c5eada394) touched 138 files and bundled a month of work.
+I would automate the comparison with the nine stations: it is documented, but doesn't run automatically on every change. I kept those tests waiting for the original spreadsheet, when the published results, transcribed by July, were enough. A version based on them is planned for v2. I would also test every estimation method on data with known parameters from the start. That kind of test exposed the wrong average in September and, in December, four equations that, as printed, fail in part of their range. [Three are corrected and one is a known limit of v1](../decisiones/decision086.md). I would make smaller commits: [the one on 18 July](https://github.com/CarpinetiOctavio/PI_METIS/commit/5e9edaf6a51a5cfe4a9f87d027b83f8c5eada394) touched 138 files and bundled a month of work.
 
 ## Where the detail is
 

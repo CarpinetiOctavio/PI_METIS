@@ -10,23 +10,23 @@ Fuente: Tesis Facundo, Cap. IV — Ecuaciones IV-202 a IV-245
   Momentos: IV-203 a IV-215
     g = asimetría no sesgada de la serie
     β̂ por polinomio según rango de g:
-      IV-203: -11.35 < g < 1.1396
-      IV-204:  1.14 ≤ g < 18.95
+      IV-203: -11.35 < g < 1.1396 (término en g³ con +: DECISIÓN 086)
+      IV-204:  1.14 < g < 18.95
       (hueco real, fiel a la tesis: 1.1396 ≤ g ≤ 1.14 → STATUS_NO_APLICABLE)
     E[y] = Γ(1+β̂),  Var(y) = Γ(1+2β̂) - Γ²(1+β̂)     (IV-208/209)
     B̂ = sqrt(Var(x)/Var(y))                            (IV-206/207)
-    Â = x̄ + B̂·E[y]                                     (IV-205)
+    Â = x̄ + B̂·E[y] si β̂ > 0;  x̄ - B̂·E[y] si β̂ < 0  (IV-205, DECISIÓN 086)
     Si β̂ < 0: α̂ = -β̂·B̂, ν̂ = Â + B̂                   (IV-210/211)
     Si β̂ > 0: α̂ =  β̂·B̂, ν̂ = Â - B̂                   (IV-212/213)
     Si β̂ ≈ 0: α̂ = 0.78·S, ν̂ = x̄ - 0.45·S             (IV-214/215)
     STATUS_NO_APLICABLE si g fuera de (-11.35, 18.95) o Var(y)≤0 o α̂≤0
   MV: sistema iterativo IV-216 a IV-233
     Inicializar con estimadores de momentos
-    yi = -(1/β̂)·ln(1 - (xi-ν̂)/(α̂·β̂))               (IV-202)
+    yi = -(1/β̂)·ln(1 - β̂·(xi-ν̂)/α̂)                 (IV-202)
     P, Q, R por IV-216/217/218
-    Polinomios a,b,c,f,gs,h en β̂ (IV-225–230)
+    Polinomios a,b,c,f,gs,h en β̂ (IV-225–230; gs con +0.411923·β̂: DECISIÓN 086)
     δν, δα, δβ por IV-222–224 — convergencia max(|δ|) < 1×10⁻⁷
-    NOTA: frecuentemente No Converge — comportamiento esperado según tesis
+    NOTA: puede no converger, sobre todo con series cortas
   ML (Momentos-L): IV-234 a IV-244 — cerrado, sin iteración
     M0, M1, M2 por IV-242–244 (serie ordenada descendente — ver NOTA)
     E = (2M̂(1)-M̂(0))/(3M̂(2)-M̂(0)) - ln(2)/ln(3)    (IV-234)
@@ -94,7 +94,7 @@ def _beta_from_g(g: float) -> float | None:
             0.279434
             - 0.333535 * g
             + 0.048306 * g**2
-            - 0.023314 * g**3
+            + 0.023314 * g**3  # la tesis imprime "-": DECISIÓN 086
             + 0.00376 * g**4
             - 0.000263 * g**5
         )
@@ -124,7 +124,9 @@ def _nu_alpha_from_beta(serie: np.ndarray, beta: float) -> tuple[float, float] |
         return None
     S = float(np.std(serie, ddof=1))
     B_hat = float(np.sqrt(S**2 / Var_y))  # IV-206/207
-    A_hat = float(np.mean(serie)) + B_hat * E_y  # IV-205
+    # IV-205 impresa (x̄ + B̂·E[y]) solo vale para β̂ > 0: DECISIÓN 086
+    signo = -1.0 if beta < 0.0 else 1.0
+    A_hat = float(np.mean(serie)) + signo * B_hat * E_y
     if abs(beta) < _SMALL_BETA:  # Gumbel degenerado (IV-214/215)
         alpha = 0.78 * S
         nu = float(np.mean(serie)) - 0.45 * S
@@ -164,7 +166,7 @@ def ajustar(serie: np.ndarray, metodo: str) -> MetodoResult:
 
     if metodo == "mv":
         # Condiciones iniciales: momentos, con fallback a ML si el guard falla.
-        # ML está más cerca del óptimo MV cuando g es grande y nu_momentos >> max(xi).
+        # Los momentos no existen si β <= -1/2: ahí el arranque es siempre ML.
         nu, alpha, beta = None, None, None
 
         g = _skewness(serie)
@@ -239,7 +241,8 @@ def ajustar(serie: np.ndarray, metodo: str) -> MetodoResult:
             b = 1.235356 - 0.162161 * beta - 0.115137 * b2 + 0.009577 * b3  # IV-226
             c = 0.4711 - 0.77627 * beta + 0.295825 * b2 - 0.009645 * b3  # IV-227
             f = 0.244435 - 0.10287 * beta - 0.19583 * b2 - 0.016837 * b3  # IV-228
-            gs = 0.15373 - 0.411923 * beta - 0.479209 * b2 - 0.075004 * b3  # IV-229
+            # IV-229: la tesis imprime "- 0.411923"; ver DECISIÓN 086
+            gs = 0.15373 + 0.411923 * beta - 0.479209 * b2 - 0.075004 * b3
             h = 0.338937 - 1.209555 * beta - 0.109822 * b2 - 0.019801 * b3  # IV-230
 
             PQ_beta = (P + Q) / beta
