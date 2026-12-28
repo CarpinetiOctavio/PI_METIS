@@ -135,3 +135,48 @@ requiere respuesta para avanzar).
 - **DECISIÓN 068** — mismo criterio de "práctica numérica reproducible de la fuente sobre el texto
   de la ecuación" aplicado a IV-153.
 - **K-4.1 / DECISIÓN 022** — consolidación de `_momentos_l` con `gve._momentos_L`, pendiente.
+
+### Addendum — 24/12/2026: IV-84 es la forma impresa, pero no recupera λ
+
+**Qué corrige.** Tres afirmaciones de esta decisión. El texto original queda como estaba.
+
+1. *"es además la forma correcta"*, sobre el `+ψ(1)` de IV-84 ("El bug real"). Es la forma impresa (tesis, p. 67), y el
+   código la sigue. Pero IV-78 (p. 66) escribe la misma relación con signo menos: µ = (1/λ)·[ψ(α+1) − ψ(1)]. Ese signo
+   recupera λ cuando el divisor es la media. Con β1 = M̂(1), como piden IV-85 y IV-87, ninguno de los dos signos lo
+   recupera en general.
+2. *"no reproduce el cociente M̂(2)/M̂(1) bajo ninguna interpretación razonable"*, sobre el lado derecho de IV-83 ("Nota no
+   cerrada"). Los números de esa nota son correctos, pero hay una interpretación en la que la ecuación se cumple: ese lado
+   derecho es exactamente L2/L1, con L1 = media y L2 = 2·M̂(1) − media. La divergencia está en qué momentos se llaman β1 y
+   β2. No sabemos a qué se debe.
+3. *λ̂ < 0 "siempre"* ("La decisión", punto 3). Es cierto para el método tal como está impreso, y sale de combinar
+   α̂ = M̂(2)/M̂(1) < 1 con `+ψ(1)`. No es una propiedad de la distribución, que tiene λ > 0, ni de las series.
+
+**Cómo se verificó (Claude Code, 23/12/2026).** Desde F(x) = (1 − e^(−λx))^α:
+
+    media = [ψ(α+1) − ψ(1)] / λ
+    L2    = [ψ(2α+1) − ψ(α+1)] / λ
+
+La versión deducida obtiene α de L2/L1 y λ de la media. Con muestras simuladas de n = 10⁶:
+
+| α, λ reales | Forma impresa: α̂, λ̂ (METIS: `NO_APLICABLE`) | Versión deducida: α̂, λ̂ |
+|---|---|---|
+| 0,5 / 0,02 | 0,854 / −0,0102 | 0,501 / 0,0201 |
+| 2 / 0,05 | 0,784 / −0,0146 | 1,997 / 0,0500 |
+| 5 / 0,1 | 0,755 / −0,0222 | 4,996 / 0,1000 |
+
+En las nueve series de `docs/auditoria/regresion/regresion-pipeline/`, la versión deducida da α > 0 y λ > 0.
+
+Claude Chat repitió por separado la simulación y las nueve series, con resultados coincidentes. est_09 tiene 7 valores,
+menos que el mínimo de METIS: se calculó fuera del flujo normal.
+
+**Qué no cambia.** La decisión. METIS sigue la forma impresa, que reproduce el α publicado con una diferencia menor al
+0,5 % y el signo de λ en las nueve estaciones. El método devuelve `NO_APLICABLE` y el ranking queda igual.
+
+**Qué queda para una v2.** Usar la versión deducida sería una decisión aparte: se apartaría de la forma impresa y movería
+resultados. En las nueve series sería el mejor método de esta distribución en cinco (est_02, 05, 06, 07 y 08) y cambiaría
+el orden del ranking en cuatro (est_05 a 08).
+
+**Prueba que faltaba en el registro.** El 08/09/2026, un día antes de esta decisión, Claude Chat verificó el guard contra
+el repositorio antes de aplicarlo y probó el método con datos de parámetros conocidos: no los recuperó. A pedido de
+Octavio, Claude Code lo reprodujo y lo confirmó. Esa prueba mostró el problema; "Origen" no la menciona. Consta en chats
+con Claude que no son públicos. La verificación de arriba es una prueba nueva, no una copia de aquella.

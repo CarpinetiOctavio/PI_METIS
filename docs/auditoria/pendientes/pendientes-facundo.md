@@ -553,7 +553,7 @@ numéricamente al 0.05% para todos los T=2,5,10,20,25,50,100.
 La columna 'GVE MV' no es reproducible con ningún parámetro GVE de est_04.
 METIS calcula correctamente ambas distribuciones.
 Pregunta: ¿Podés verificar la tabla de cuantiles de est_04 en tu planilla
-original? Las dos columnas parecen estar intercambiadas.
+original? Las dos columnas parecen estar intercambiadas. **NOTA 25/12/2026:** lo están. Ver `docs/auditoria/hallazgos/hallazgo-ut-planilla-causa-c.md`, sección 9.
 
 **NOTA 10/07/2026:** los parámetros GVE MV citados acá (nu=13.995,
 alpha=10.610, beta=-0.312) no coinciden con los de est_05 (Piedra
@@ -567,7 +567,7 @@ Verificar directamente contra la planilla de esa estación puntual.
 
 ### GVE Momentos — beta no reproducible (est_02, est_03, est_05)
 IV-203/IV-204 no reproducen el beta reportado por Facundo en ninguna
-estación con ninguna variante de g conocida.
+estación con ninguna variante de g conocida. **NOTA 27/12/2026:** no vale para est_02: su β publicado es −0.059 (el −0.278 de la tabla es el de Momentos-L) e IV-204 lo reproduce con la g publicada; en la fila est_05, −0.210 es el de est_04 y el suyo es −0.032, que no se reproduce. El EEA tan alto venía de IV-205, no de β: ver [DECISIÓN 086](../../decisiones/decision086.md).
 
 **CORRECCIÓN 10/07/2026:** la fila marcada "est_04" (g_tesis=1.849) se
 corrige a **est_05** (Piedra Blanca) — el valor de g coincide (con
@@ -1229,3 +1229,19 @@ tolerancia del 10 % de rezagos fuera de banda se mantiene fija aunque se cambie 
 **Impacto según la respuesta:** si se mantiene fija, METIS no cambia. Si tiene que acompañar a α, cambia una línea
 de `core/etapa1/independence.py` y se agrega una revisión a la DECISIÓN 078. Con α = 5 % no cambia nada en ningún
 caso. No bloquea.
+
+## Log-Pearson III con asimetría negativa (27/12/2026)
+
+Origen: [DECISIÓN 086](../../decisiones/decision086.md).
+
+### ¿El α del método indirecto lleva el signo de la asimetría de los logaritmos? — A PRESENTAR
+
+IV-255 calcula β̂ con gy al cuadrado, así que IV-256 da siempre α̂ > 0. Con gy < 0, como en siete de las nueve estaciones,
+la curva queda con la cola del lado contrario al de los datos y los eventos extremos salen más altos. La tesis publica
+α > 0 en esas siete.
+
+**Pregunta (Sí o No):** cuando la asimetría de los logaritmos es negativa, ¿α tiene que ser negativo?
+
+**Impacto según la respuesta:** si es sí, se corrige en la v2; cambia el primer puesto del ranking en est_03 y est_05. Si
+es no, hace falta saber si el método se aplica igual o se informa como no aplicable. Hasta entonces METIS sigue lo impreso y
+queda como limitación reconocida de la v1.

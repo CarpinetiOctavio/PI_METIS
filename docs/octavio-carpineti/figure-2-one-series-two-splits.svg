@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 428" width="800" height="428" role="img" aria-labelledby="t d">
+<title id="t">One series, split two ways</title>
+<desc id="d">The same 24-year series of yearly maximum flow, split two ways. Top: the split the test needs, 12 years and 12 years, with means of 104 and 182 cubic meters per second. The test gives minus 1.76 and passes, as in the thesis. Bottom: the split the code passed, 14 years against 7, with 3 years unused and means of 96 and 244. The test gives minus 3.24 and fails.</desc>
+<style>
+  svg { --surface: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --grid: #e4e3df; --mute: #b9b7b0; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #0d1117; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --mute: #6b6962; --s1: #3987e5; --s2: #d95926; --s3: #199e70; }
+  }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--ink2); }
+  .ink { fill: var(--ink); } .h { fill: var(--ink); font-weight: 600; font-size: 14px; } .b { fill: var(--ink); font-weight: 600; }
+  .big { fill: var(--ink); font-weight: 600; font-size: 20px; } .num { font-variant-numeric: tabular-nums; }
+  .bg { fill: var(--surface); } .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--ink2); stroke-width: 1; }
+  .box { fill: none; stroke: var(--ink2); stroke-width: 1.5; } .box1 { fill: none; stroke: var(--s1); stroke-width: 2; }
+  .miss { fill: none; stroke: var(--s2); stroke-width: 2; stroke-dasharray: 6 4; }
+  .f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); } .fm { fill: var(--mute); }
+  .k1 { stroke: var(--s1); } .k2 { stroke: var(--s2); } .km { stroke: var(--mute); } .k1, .k2, .km { stroke-width: 2; fill: none; }
+  .ring { stroke: var(--surface); stroke-width: 2; } .tick { stroke: var(--ink); stroke-width: 2.5; }
+  .link { stroke: var(--mute); stroke-width: 1.5; } .arrow { stroke: var(--ink2); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker></defs>
+<rect class="bg" x="0" y="0" width="800" height="428" rx="6"/>
+<text class="h" x="20" y="26" text-anchor="start">One series, two splits, two verdicts</text>
+<text class="" x="20" y="45" text-anchor="start">yearly maximum flow at one station, 1938–39 to 1961–62, in m³/s</text>
+<text class="b" x="20" y="78" text-anchor="start">The split the test needs: two halves</text>
+<line class="axis" x1="50" y1="200" x2="642" y2="200"/>
+<text class="num" x="44" y="204" text-anchor="end">0</text>
+<line class="grid" x1="50" y1="150" x2="642" y2="150"/>
+<text class="num" x="44" y="154" text-anchor="end">250</text>
+<line class="grid" x1="50" y1="100" x2="642" y2="100"/>
+<text class="num" x="44" y="104" text-anchor="end">500</text>
+<path class="f1" d="M57.25,200 V184.4 Q57.25,180.4 61.25,180.4 H71.25 Q75.25,180.4 75.25,184.4 V200 z"/>
+<path class="f1" d="M81.75,200 V195.2 Q81.75,191.2 85.75,191.2 H95.75 Q99.75,191.2 99.75,195.2 V200 z"/>
+<path class="f1" d="M106.25,200 V184.6 Q106.25,180.6 110.25,180.6 H120.25 Q124.25,180.6 124.25,184.6 V200 z"/>
+<path class="f1" d="M130.75,200 V193.6 Q130.75,189.6 134.75,189.6 H144.75 Q148.75,189.6 148.75,193.6 V200 z"/>
+<path class="f1" d="M155.25,200 V186 Q155.25,182 159.25,182 H169.25 Q173.25,182 173.25,186 V200 z"/>
+<path class="f1" d="M179.75,200 V154.6 Q179.75,150.6 183.75,150.6 H193.75 Q197.75,150.6 197.75,154.6 V200 z"/>
+<path class="f1" d="M204.25,200 V165.8 Q204.25,161.8 208.25,161.8 H218.25 Q222.25,161.8 222.25,165.8 V200 z"/>
+<path class="f1" d="M228.75,200 V193.2 Q228.75,189.2 232.75,189.2 H242.75 Q246.75,189.2 246.75,193.2 V200 z"/>
+<path class="f1" d="M253.25,200 V181.6 Q253.25,177.6 257.25,177.6 H267.25 Q271.25,177.6 271.25,181.6 V200 z"/>
+<path class="f1" d="M277.75,200 V195.6 Q277.75,191.6 281.75,191.6 H291.75 Q295.75,191.6 295.75,195.6 V200 z"/>
+<path class="f1" d="M302.25,200 V192 Q302.25,188 306.25,188 H316.25 Q320.25,188 320.25,192 V200 z"/>
+<path class="f1" d="M326.75,200 V172.6 Q326.75,168.6 330.75,168.6 H340.75 Q344.75,168.6 344.75,172.6 V200 z"/>
+<line class="k1" x1="57" y1="209" x2="345" y2="209"/>
+<text class="" x="201" y="227" text-anchor="middle">first 12 years, mean 104</text>
+<path class="f2" d="M351.25,200 V191.8 Q351.25,187.8 355.25,187.8 H365.25 Q369.25,187.8 369.25,191.8 V200 z"/>
+<path class="f2" d="M375.75,200 V195 Q375.75,191 379.75,191 H389.75 Q393.75,191 393.75,195 V200 z"/>
+<path class="f2" d="M400.25,200 V185.8 Q400.25,181.8 404.25,181.8 H414.25 Q418.25,181.8 418.25,185.8 V200 z"/>
+<path class="f2" d="M424.75,200 V152.6 Q424.75,148.6 428.75,148.6 H438.75 Q442.75,148.6 442.75,152.6 V200 z"/>
+<path class="f2" d="M449.25,200 V112.4 Q449.25,108.4 453.25,108.4 H463.25 Q467.25,108.4 467.25,112.4 V200 z"/>
+<path class="f2" d="M473.75,200 V127.8 Q473.75,123.8 477.75,123.8 H487.75 Q491.75,123.8 491.75,127.8 V200 z"/>
+<path class="f2" d="M498.25,200 V153.8 Q498.25,149.8 502.25,149.8 H512.25 Q516.25,149.8 516.25,153.8 V200 z"/>
+<path class="f2" d="M522.75,200 V173.8 Q522.75,169.8 526.75,169.8 H536.75 Q540.75,169.8 540.75,173.8 V200 z"/>
+<path class="f2" d="M547.25,200 V179.6 Q547.25,175.6 551.25,175.6 H561.25 Q565.25,175.6 565.25,179.6 V200 z"/>
+<path class="f2" d="M571.75,200 V192.4 Q571.75,188.4 575.75,188.4 H585.75 Q589.75,188.4 589.75,192.4 V200 z"/>
+<path class="f2" d="M596.25,200 V175 Q596.25,171 600.25,171 H610.25 Q614.25,171 614.25,175 V200 z"/>
+<path class="f2" d="M620.75,200 V172.4 Q620.75,168.4 624.75,168.4 H634.75 Q638.75,168.4 638.75,172.4 V200 z"/>
+<line class="k2" x1="351" y1="209" x2="639" y2="209"/>
+<text class="" x="495" y="227" text-anchor="middle">last 12 years, mean 182</text>
+<text class="big num" x="664" y="140" text-anchor="start">t = −1.76</text>
+<text class="" x="664" y="162" text-anchor="start">passes,</text>
+<text class="" x="664" y="179" text-anchor="start">as in the thesis</text>
+<text class="b" x="20" y="258" text-anchor="start">The split my code passed: meant for another test</text>
+<line class="axis" x1="50" y1="380" x2="642" y2="380"/>
+<text class="num" x="44" y="384" text-anchor="end">0</text>
+<line class="grid" x1="50" y1="330" x2="642" y2="330"/>
+<text class="num" x="44" y="334" text-anchor="end">250</text>
+<line class="grid" x1="50" y1="280" x2="642" y2="280"/>
+<text class="num" x="44" y="284" text-anchor="end">500</text>
+<path class="f1" d="M57.25,380 V364.4 Q57.25,360.4 61.25,360.4 H71.25 Q75.25,360.4 75.25,364.4 V380 z"/>
+<path class="f1" d="M81.75,380 V375.2 Q81.75,371.2 85.75,371.2 H95.75 Q99.75,371.2 99.75,375.2 V380 z"/>
+<path class="f1" d="M106.25,380 V364.6 Q106.25,360.6 110.25,360.6 H120.25 Q124.25,360.6 124.25,364.6 V380 z"/>
+<path class="f1" d="M130.75,380 V373.6 Q130.75,369.6 134.75,369.6 H144.75 Q148.75,369.6 148.75,373.6 V380 z"/>
+<path class="f1" d="M155.25,380 V366 Q155.25,362 159.25,362 H169.25 Q173.25,362 173.25,366 V380 z"/>
+<path class="f1" d="M179.75,380 V334.6 Q179.75,330.6 183.75,330.6 H193.75 Q197.75,330.6 197.75,334.6 V380 z"/>
+<path class="f1" d="M204.25,380 V345.8 Q204.25,341.8 208.25,341.8 H218.25 Q222.25,341.8 222.25,345.8 V380 z"/>
+<path class="f1" d="M228.75,380 V373.2 Q228.75,369.2 232.75,369.2 H242.75 Q246.75,369.2 246.75,373.2 V380 z"/>
+<path class="f1" d="M253.25,380 V361.6 Q253.25,357.6 257.25,357.6 H267.25 Q271.25,357.6 271.25,361.6 V380 z"/>
+<path class="f1" d="M277.75,380 V375.6 Q277.75,371.6 281.75,371.6 H291.75 Q295.75,371.6 295.75,375.6 V380 z"/>
+<path class="f1" d="M302.25,380 V372 Q302.25,368 306.25,368 H316.25 Q320.25,368 320.25,372 V380 z"/>
+<path class="f1" d="M326.75,380 V352.6 Q326.75,348.6 330.75,348.6 H340.75 Q344.75,348.6 344.75,352.6 V380 z"/>
+<path class="f1" d="M351.25,380 V371.8 Q351.25,367.8 355.25,367.8 H365.25 Q369.25,367.8 369.25,371.8 V380 z"/>
+<path class="f1" d="M375.75,380 V375 Q375.75,371 379.75,371 H389.75 Q393.75,371 393.75,375 V380 z"/>
+<line class="k1" x1="57" y1="389" x2="394" y2="389"/>
+<text class="" x="225.5" y="407" text-anchor="middle">first 14 years, mean 96</text>
+<path class="f2" d="M400.25,380 V365.8 Q400.25,361.8 404.25,361.8 H414.25 Q418.25,361.8 418.25,365.8 V380 z"/>
+<path class="f2" d="M424.75,380 V332.6 Q424.75,328.6 428.75,328.6 H438.75 Q442.75,328.6 442.75,332.6 V380 z"/>
+<path class="f2" d="M449.25,380 V292.4 Q449.25,288.4 453.25,288.4 H463.25 Q467.25,288.4 467.25,292.4 V380 z"/>
+<path class="f2" d="M473.75,380 V307.8 Q473.75,303.8 477.75,303.8 H487.75 Q491.75,303.8 491.75,307.8 V380 z"/>
+<path class="f2" d="M498.25,380 V333.8 Q498.25,329.8 502.25,329.8 H512.25 Q516.25,329.8 516.25,333.8 V380 z"/>
+<path class="f2" d="M522.75,380 V353.8 Q522.75,349.8 526.75,349.8 H536.75 Q540.75,349.8 540.75,353.8 V380 z"/>
+<path class="f2" d="M547.25,380 V359.6 Q547.25,355.6 551.25,355.6 H561.25 Q565.25,355.6 565.25,359.6 V380 z"/>
+<line class="k2" x1="400" y1="389" x2="565.5" y2="389"/>
+<text class="" x="482.75" y="407" text-anchor="middle">next 7 years, mean 244</text>
+<path class="fm" d="M571.75,380 V372.4 Q571.75,368.4 575.75,368.4 H585.75 Q589.75,368.4 589.75,372.4 V380 z"/>
+<path class="fm" d="M596.25,380 V355 Q596.25,351 600.25,351 H610.25 Q614.25,351 614.25,355 V380 z"/>
+<path class="fm" d="M620.75,380 V352.4 Q620.75,348.4 624.75,348.4 H634.75 Q638.75,348.4 638.75,352.4 V380 z"/>
+<line class="km" x1="571.5" y1="389" x2="639" y2="389"/>
+<text class="" x="605.25" y="407" text-anchor="middle">unused</text>
+<text class="big num" x="664" y="320" text-anchor="start">t = −3.24</text>
+<text class="" x="664" y="342" text-anchor="start">fails</text>
+</svg>

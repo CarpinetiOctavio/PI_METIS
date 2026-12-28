@@ -15,8 +15,9 @@ maestría de Facundo Ganancias Martínez (fuente bibliográfica única para
 toda fórmula implementada). Incluye:
 - `fases/` — las cuatro fases formales de auditoría (fidelidad a la
   tesis, cableado/integración, testing, regresión E2E).
-- `regresion/` — verificación numérica contra el Excel de referencia de
-  Facundo, en tres capas complementarias que no se reemplazan entre sí:
+- `regresion/` — comparación numérica con los resultados que publica la
+  tesis para 9 estaciones (la planilla con la que se calcularon nunca se
+  recibió), en tres capas complementarias que no se reemplazan entre sí:
   `regresion-unitaria/` (fidelidad de fórmula aislada por estación),
   `regresion-pipeline/` (el orquestador real reproduce los valores
   correctos end-to-end) y `regresion-e2e-coreEstadistico/`
@@ -49,6 +50,10 @@ estadística, por eso no vive dentro de `auditoria/`.
 ### `autoria-y-aportes.md`
 Aporte de cada integrante más allá de los commits: métricas de autoría por área, relevamiento de pendientes y
 consultas a los directores, implementación de las respuestas y fuentes fuera del repositorio.
+
+### `autoria-y-aportes-anexo.md` y `autoria-y-aportes-evidencia/`
+El anexo respalda, hecho por hecho, las piezas de `autoria-y-aportes.md` con autoría repartida o declarada. La carpeta
+tiene la evidencia que estaba fuera del repositorio; su `README.md` es el índice, con el SHA-256 de cada archivo.
 
 ### `historico/`
 Documentos que quedaron superados por trabajo posterior. Nunca se
@@ -243,3 +248,5 @@ registro de cuándo se estableció o modificó.
   `decisiones/` llega a `decision079.md` (078, α configurable; 079, Chow con
   todos los atípicos). Lo que quedó abierto está en `pendientes-tecnicos.md`
   y `auditoria/pendientes/pendientes-facundo.md`.
+- **21/12/2026** — `autoria-y-aportes-evidencia/` creada: 65 archivos de evidencia y su índice, enlazados desde
+  `autoria-y-aportes.md` y `autoria-y-aportes-anexo.md` (este último, agregado en el PR #163).

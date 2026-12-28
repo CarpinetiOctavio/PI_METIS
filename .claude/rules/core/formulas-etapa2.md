@@ -327,6 +327,11 @@ ML (Momentos L): IV-83 a IV-88 — ver DECISIÓN 069 (docs/decisiones/decision06
   (mismo eje que DECISIÓN 060). En la práctica el método nunca devuelve
   un ajuste. Implementación: metis/core/etapa2/distributions/gen_exponencial.py::_momentos_l.
 
+  Nota 24/12/2026 (addendum a DECISIÓN 069): el lado derecho de IV-83 es L2/L1, con
+  L1 = media y L2 = 2·M̂(1) − media; no está probado que sea una errata. IV-78 escribe
+  la relación de IV-84 con −ψ(1). λ̂ < 0 siempre es consecuencia de la forma impresa. La
+  implementación no cambia.
+
 Cuantil:
   xT = -ln[1 - F(x)^(1/α)] / λ    (IV-89)
 
@@ -635,12 +640,12 @@ Momentos: IV-203 a IV-215
 
   β̂ por polinomios según rango de g:
     Si -11.35 < g < 1.1396:
-      β̂ = 0.279434 - 0.333535·g + 0.048306·g² - 0.023314·g³ + 0.00376·g⁴ - 0.000263·g⁵    (IV-203)
+      β̂ = 0.279434 - 0.333535·g + 0.048306·g² + 0.023314·g³ + 0.00376·g⁴ - 0.000263·g⁵    (IV-203; la tesis imprime "- 0.023314·g³": DECISIÓN 086)
     Si 1.14 < g < 18.95:
       β̂ = 0.25031 - 0.29219·g + 0.075357·g² - 0.010883·g³ + 0.000904·g⁴ - 0.000043·g⁵    (IV-204)
     Fuera de esos rangos → STATUS_NO_APLICABLE
 
-  Â = x̄ + B̂·E[y]                              (IV-205)
+  Â = x̄ + B̂·E[y] si β̂ > 0;  Â = x̄ - B̂·E[y] si β̂ < 0    (IV-205; la tesis imprime solo la primera: DECISIÓN 086)
   B̂ = [Var(x)/Var(y)]^(1/2)                    (IV-206)
   Var(x) = Sx²                                  (IV-207)
   E[y] = Γ(1 + β̂)                              (IV-208)
@@ -679,7 +684,7 @@ MV: sistema iterativo IV-216 a IV-233
     b = 1.235356 - 0.162161·β̂ - 0.115137·β̂² + 0.009577·β̂³    (IV-226)
     c = 0.4711 - 0.77627·β̂ + 0.295825·β̂² - 0.009645·β̂³       (IV-227)
     f = 0.244435 - 0.10287·β̂ - 0.19583·β̂² - 0.016837·β̂³      (IV-228)
-    gs = 0.15373 - 0.411923·β̂ - 0.479209·β̂² - 0.075004·β̂³    (IV-229)
+    gs = 0.15373 + 0.411923·β̂ - 0.479209·β̂² - 0.075004·β̂³    (IV-229; la tesis imprime "- 0.411923·β̂": DECISIÓN 086)
     h = 0.338937 - 1.209555·β̂ - 0.109822·β̂² - 0.019801·β̂³    (IV-230)
 
   Incrementos (IV-222 a IV-224):
@@ -718,8 +723,8 @@ Cuantil: IV-245
   Guard: |β| < 1e-10 → límite β→0 (Gumbel):
     xT = ν - α·ln(-ln(F(x)))
 
-NOTA: GVE Momentos frecuentemente No Converge según resultados de la tesis.
-NOTA: GVE MV también puede No Converge — comportamiento esperado.
+NOTA: GVE Momentos es un método cerrado, sin iteración. La tesis lo da como No Converge en tres estaciones.
+NOTA: GVE MV puede No Converge, sobre todo con series cortas.
 NOTA: GVE ML requiere serie ordenada descendentemente para IV-243/244.
       Bug corregido — implementación anterior usaba orden ascendente.
 ---
@@ -743,7 +748,7 @@ Momentos Método Directo: IV-247 a IV-254
 Momentos Método Indirecto: IV-255 a IV-256
   Trabajar sobre serie transformada yi = ln(xi)
   β̂ = 4/gy²      (IV-255)
-  α̂ = Sy/√β̂     (IV-256)
+  α̂ = Sy/√β̂     (IV-256; pierde el signo de gy, limitación de la v1 si gy < 0: DECISIÓN 086)
   gy, Sy = asimetría y desvío estándar de la serie yi = ln(xi)
 
 MV: sistema iterativo IV-257 a IV-259

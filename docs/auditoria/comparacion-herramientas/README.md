@@ -130,6 +130,12 @@ de METIS pasaría de `homogeneidad_ok` a `homogeneidad_warning`. Queda anotado e
 Todas las columnas que difieren son de familias cuyo cuantil depende de la variable normal estándar U_T.
 La sección 4 explica por qué.
 
+> **Corrección 25/12/2026:** en est_04, esta tabla usa dos veces la columna rotulada "LP3 MMI": como GVE MV, donde
+> coincide, y como Log-Pearson III, donde da 37,0 %. En la tesis, las dos columnas están intercambiadas. Contra la suya,
+> Log-Pearson III difiere 40,2 % en T = 100. De las 18 crecidas de cien años que publica la tesis, 15 tienen equivalente
+> en METIS: 8 coinciden a menos de 0,1 % y 7 difieren entre 6,0 % y 54,1 %. Ver
+> [hallazgo-ut-planilla-causa-c.md](../hallazgos/hallazgo-ut-planilla-causa-c.md), sección 9.
+
 ### 3.2 Contra librerías de referencia
 
 Diferencia máxima de cuantiles entre T = 2 y T = 500, en las 8 estaciones analizables

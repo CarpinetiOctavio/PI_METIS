@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 392" width="816" height="392" role="img" aria-labelledby="t d">
+<title id="t">How each difference is classified</title>
+<desc id="d">A decision tree for a difference from the thesis. Is it an error in METIS? If yes, fix METIS. If no: do the parameters match? If yes, cause C, no known cause. If no: does skewness explain it? If yes, cause A, the parameters arrive different. If no: does the method try and correct? If yes, cause B, it reached another solution. If no, it is acknowledged, with no known cause. Cause D is marked apart, over C, A and B: any of them, so large that it changes the order the expert sees.</desc>
+<style>
+  svg { --surface: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --grid: #e4e3df; --mute: #b9b7b0; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #0d1117; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --mute: #6b6962; --s1: #3987e5; --s2: #d95926; --s3: #199e70; }
+  }
+  text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--ink2); }
+  .ink { fill: var(--ink); } .h { fill: var(--ink); font-weight: 600; font-size: 14px; } .b { fill: var(--ink); font-weight: 600; }
+  .big { fill: var(--ink); font-weight: 600; font-size: 20px; } .num { font-variant-numeric: tabular-nums; }
+  .bg { fill: var(--surface); } .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--ink2); stroke-width: 1; }
+  .box { fill: none; stroke: var(--ink2); stroke-width: 1.5; } .box1 { fill: none; stroke: var(--s1); stroke-width: 2; }
+  .miss { fill: none; stroke: var(--s2); stroke-width: 2; stroke-dasharray: 6 4; }
+  .f1 { fill: var(--s1); } .f2 { fill: var(--s2); } .f3 { fill: var(--s3); } .fm { fill: var(--mute); }
+  .k1 { stroke: var(--s1); } .k2 { stroke: var(--s2); } .km { stroke: var(--mute); } .k1, .k2, .km { stroke-width: 2; fill: none; }
+  .ring { stroke: var(--surface); stroke-width: 2; } .tick { stroke: var(--ink); stroke-width: 2.5; }
+  .link { stroke: var(--mute); stroke-width: 1.5; } .arrow { stroke: var(--ink2); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/></marker></defs>
+<rect class="bg" x="0" y="0" width="816" height="392" rx="6"/>
+<text class="h" x="20" y="26" text-anchor="start">From a difference to its cause</text>
+<text class="" x="20" y="45" text-anchor="start">each question is asked only when the one before it is settled; C is not reached until an error in METIS is ruled out</text>
+<rect class="box" x="20" y="72" width="128" height="62" rx="6"/>
+<text class="ink" x="84" y="98.5" text-anchor="middle">Is it an error</text>
+<text class="ink" x="84" y="116.5" text-anchor="middle">in METIS?</text>
+<path class="arrow" d="M84,134 V200"/>
+<text class="" x="92" y="170" text-anchor="start">yes</text>
+<path class="arrow" d="M148,103 H178"/>
+<text class="" x="163" y="95" text-anchor="middle">no</text>
+<rect class="box" x="182" y="72" width="128" height="62" rx="6"/>
+<text class="ink" x="246" y="98.5" text-anchor="middle">Do the parameters</text>
+<text class="ink" x="246" y="116.5" text-anchor="middle">match?</text>
+<path class="arrow" d="M246,134 V200"/>
+<text class="" x="254" y="170" text-anchor="start">yes</text>
+<path class="arrow" d="M310,103 H340"/>
+<text class="" x="325" y="95" text-anchor="middle">no</text>
+<rect class="box" x="344" y="72" width="128" height="62" rx="6"/>
+<text class="ink" x="408" y="98.5" text-anchor="middle">Does skewness</text>
+<text class="ink" x="408" y="116.5" text-anchor="middle">explain it?</text>
+<path class="arrow" d="M408,134 V200"/>
+<text class="" x="416" y="170" text-anchor="start">yes</text>
+<path class="arrow" d="M472,103 H502"/>
+<text class="" x="487" y="95" text-anchor="middle">no</text>
+<rect class="box" x="506" y="72" width="128" height="62" rx="6"/>
+<text class="ink" x="570" y="98.5" text-anchor="middle">Does the method</text>
+<text class="ink" x="570" y="116.5" text-anchor="middle">try and correct?</text>
+<path class="arrow" d="M570,134 V200"/>
+<text class="" x="578" y="170" text-anchor="start">yes</text>
+<path class="arrow" d="M634,103 H732 V200"/>
+<text class="" x="649" y="95" text-anchor="middle">no</text>
+<rect class="box" x="20" y="204" width="128" height="84" rx="6"/>
+<text class="b" x="84" y="250.5" text-anchor="middle">Fix METIS</text>
+<rect class="box1" x="182" y="204" width="128" height="84" rx="6"/>
+<text class="big" x="246" y="241.5" text-anchor="middle">C</text>
+<text class="" x="246" y="259.5" text-anchor="middle">no known cause</text>
+<rect class="box1" x="344" y="204" width="128" height="84" rx="6"/>
+<text class="big" x="408" y="232.5" text-anchor="middle">A</text>
+<text class="" x="408" y="250.5" text-anchor="middle">the parameters</text>
+<text class="" x="408" y="268.5" text-anchor="middle">arrive different</text>
+<rect class="box1" x="506" y="204" width="128" height="84" rx="6"/>
+<text class="big" x="570" y="232.5" text-anchor="middle">B</text>
+<text class="" x="570" y="250.5" text-anchor="middle">it reached</text>
+<text class="" x="570" y="268.5" text-anchor="middle">another solution</text>
+<rect class="box" x="668" y="204" width="128" height="84" rx="6"/>
+<text class="b" x="732" y="241.5" text-anchor="middle">Acknowledged</text>
+<text class="" x="732" y="259.5" text-anchor="middle">no known cause</text>
+<path class="k2" d="M182,300 V310 H634 V300"/>
+<path class="k2" d="M408,310 V322"/>
+<text class="big" x="408" y="344" text-anchor="middle">D</text>
+<text class="" x="408" y="366" text-anchor="middle">any of these three, so large that it changes the order the expert sees</text>
+</svg>

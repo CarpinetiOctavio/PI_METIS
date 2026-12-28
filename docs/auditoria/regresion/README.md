@@ -110,6 +110,11 @@ Momentos-L en las 9 de 9 estaciones**.
   pendiente Facundo"*. **Ese framing es incorrecto en dos puntos**: no
   era un bug de signo (IV-84 está transcripta verbatim y es fiel a la
   tesis), y la decisión de dominio está tomada, no pendiente de Facundo.
+  > **Corrección 24/12/2026:** la diferencia va de −18 % a −71 % según la
+  > estación, no de −60 % a −70 %. De est_01 a est_09: −62, −57, −71, −60,
+  > −71, −48, −42, −43 y −18 %. Además, que IV-84 sea fiel a la tesis no
+  > implica que sea la forma correcta: ver el addendum del 24/12/2026 en
+  > DECISIÓN 069.
 - **Lo que se reproduce con el fix**: `α̂ = M̂(2)/M̂(1)` directo reproduce
   el α publicado con error **< 0.5% en 9/9** (usando los M̂(1)/M̂(2) que
   la capa `regresion-unitaria/` ya marca `PASS 0%`). La implementación
@@ -145,11 +150,31 @@ determinable (Causa C) no son FAIL — son huecos de visibilidad sobre el
 cálculo interno del Excel de Facundo, documentados y escalados en
 `pendientes-facundo.md`.
 
+> **Corrección 24/12/2026:** con la tolerancia de este documento (±1 %) sí
+> hubo parámetros fuera, casi siempre registrados como INFO y no como
+> FAIL, sin que la causa A los explicara. Entre ellos: Generalizada
+> Exponencial por Momentos-L en las 9 estaciones (error de METIS,
+> corregido por DECISIÓN 069; λ sigue fuera de tolerancia); Generalizada
+> Exponencial por Momentos en est_02 a est_09 (el α publicado no cumple
+> IV-77: ver Q4 en `regresion-e2e-coreEstadistico/consolidacion-e2e.md`);
+> GVE por Momentos-L y por Momentos
+> (`docs/auditoria/fases/fase1-unitarias.md`, 3.12); y Log-Pearson III por
+> MV en est_02 (causa B). La comparación completa está en la sección
+> "parámetros y EEA" de cada
+> `regresion-e2e-coreEstadistico/est_0X-e2e.md`.
+
 Framework de causas: **A** = g-propagación DECISIÓN013 (ddof) — **B** =
 método iterativo converge a óptimo distinto sin causa conocida — **C** =
 EEA/cuantil diverge pese a parámetros casi idénticos, origen desconocido
 — **D** = Causa C con magnitud suficiente para cambiar qué modelo
 recomendaría METIS frente al elegido por Facundo.
+
+> **Corrección 24/12/2026:** la Causa D no parte solo de la C. Mide la
+> consecuencia de una A, una B o una C, cuando alcanza para cambiar el
+> orden del ranking (`docs/auditoria/fases/fase2-cableado.md:354`;
+> `fase4-e2e-coreEstadistico.md:94-97`). Desde el 08/10/2026 la Causa C
+> tiene una explicación reconstruida: ver
+> [hallazgo-ut-planilla-causa-c.md](../hallazgos/hallazgo-ut-planilla-causa-c.md).
 
 | Est. | Estación                          | Etapa 1                          | Etapa 2                    | Causa/nota puntual |
 |------|-----------------------------------|-----------------------------------|-----------------------------|---------------------|
@@ -164,6 +189,9 @@ recomendaría METIS frente al elegido por Facundo.
 | 09   | La Suela – Río La Suela           | **Bloqueado por contrato** — n=7<10, `CONTRACT_SERIES_TOO_SHORT`, único caso de bloqueo duro | No corre en el flujo real (por diseño) | Único pendiente de código de la estación (DECISIÓN025) ya resuelto |
 
 **Conclusión general:** de las 9, 2 sin ningún pendiente (est_02, est_06), 7 con pendientes de dominio (preguntas a Facundo) o de calidad de fuente de la tesis — ninguna con pendiente de código sin resolver, ninguna con FAIL de parámetro. Las 9 cierran en el criterio de fidelidad de implementación.
+
+> **Corrección 24/12/2026:** ver la nota sobre FAIL de parámetro en
+> "Estado real de las 9 estaciones".
 
 ## Archivos por estación y capa
 
@@ -225,6 +253,12 @@ Estos FAIL no son bugs — son redondeo de Excel propagado.
 Para confirmar: si diff_param es explicable por diff_g, marcar
 como INFO en lugar de FAIL.
 
+> **Corrección 24/12/2026:** la diferencia de 6,62 % en g no es redondeo.
+> Sale de usar otra versión de la fórmula: con el desvío ddof=0
+> (IV-4/IV-5) da 1,6686 y con ddof=1 da 1,565, el valor de la tesis. Ver
+> DECISIÓN 013. Vale también para las menciones a redondeo de g en
+> "Tolerancias globales" y en el Paso 5.
+
 Distribuciones NO afectadas por g (FAIL en estas sí es bug):
 - Todas las que usan x̄, S, MPP como únicos insumos
 - LP3 Indirecto (usa gy de ln(xi), no g de la serie)
@@ -267,6 +301,16 @@ Paso 6 — EEA:
      NO aplica cuando parámetros difieren por Causa A u otra causa
      documentada — en ese caso el EEA menor es consecuencia
      aritmética de los parámetros distintos, no solución mejor.
+
+  > **Corrección 24/12/2026:** gve/ml no es un caso de B. Momentos-L es un
+  > método cerrado, sin iteración: no puede converger a otro óptimo
+  > (`docs/auditoria/fases/fase1-unitarias.md`, 3.12, ya revisó esta
+  > clasificación). β coincide a menos del 1 % en ocho estaciones (en
+  > est_01 difiere −5 %) y α y ν no, sin causa conocida: queda como
+  > diferencia reconocida. Vale también para las filas "B" de GVE por ML
+  > en las fichas, que no se editan. Un caso documentado de B es lp3/mv en
+  > est_02.
+
   C) EEA distinto con mismos parámetros — origen desconocido (PENDIENTE Facundo):
      gamma2p momentos/mv/ml, lognormal2p/momentos, lognormal3p/mv,
      normal momentos/ml. El capítulo IV no describe la implementación interna
@@ -307,6 +351,9 @@ en `pendientes-facundo.md`; estas no bloquean el commit porque no son
 fallas de fidelidad de implementación, son huecos de visibilidad sobre
 el cálculo interno del Excel de referencia, fuera del control de METIS.
 
+> **Corrección 24/12/2026:** ver la nota sobre FAIL de parámetro en
+> "Estado real de las 9 estaciones".
+
 **Pendiente, no bloqueante para este commit:** la verificación E2E
 (Fase 4) se ejecutó encadenando `ejecutar_etapa1()` + `ejecutar_etapa2()`
 manualmente en el script de auditoría, ya que `full_pipeline.py` /
@@ -327,3 +374,9 @@ una nueva auditoría de fidelidad.
   `full_pipeline.py`. Metodología (tolerancias, exclusiones, protocolo
   de 7 pasos) sin cambios — sigue vigente tal como se definió
   originalmente.
+- **24/12/2026** — Siete notas de corrección, sin modificar el texto
+  original: rango real de la diferencia de α en Gen. Exponencial por
+  Momentos-L; sí hubo parámetros fuera de tolerancia sin causa A, con dos
+  notas más que remiten a esa; la Causa D parte de una A, una B o una C,
+  y la C tiene una explicación reconstruida; la diferencia de g viene de
+  la fórmula (ddof), no de redondeo; gve/ml no es un caso de Causa B.

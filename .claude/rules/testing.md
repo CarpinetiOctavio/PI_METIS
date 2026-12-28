@@ -33,7 +33,7 @@ serie mensual cruda.
 
 Viven en `tests/unit/core/`. Testean funciones puras de `metis/core/` sin levantar la app.
 
-**Fuente de verdad:** resultados de la tesis de Facundo Ganancias Martínez (2010) sobre 9 estaciones reales de la región sur-oeste de Córdoba. Si METIS produce el mismo resultado que el Excel de Facundo para la misma serie, la implementación es correcta.
+**Fuente de verdad:** las ecuaciones de las fuentes citadas en `formulas-etapa1.md` y `formulas-etapa2.md`; la principal es la tesis de Facundo Ganancias Martínez (2010). Sus resultados publicados para 9 estaciones reales de la región sur-oeste de Córdoba sirven para comparar. La planilla con la que se calcularon nunca se recibió: que METIS coincida con un resultado publicado es evidencia, no prueba. Cuando la ecuación y el resultado publicado no coinciden, se decide caso por caso y queda en una DECISIÓN (la 013 sigue la ecuación; la 011, los resultados).
 
 ```python
 # Patrón para cada prueba estadística
@@ -48,7 +48,7 @@ def test_anderson_resultado_conocido():
 # mann_kendall, kolmogorov_smirnov, chow
 ```
 
-**Criterio de aceptación:** el valor crítico calculado por METIS debe coincidir con el producido por el programa Excel de Facundo para la misma serie de prueba.
+**Criterio de aceptación:** para una serie de la tesis, el resultado de METIS se compara con el valor publicado, con las tolerancias de `docs/auditoria/regresion/README.md`. Una diferencia mayor se rastrea y se clasifica con el framework de causas de ese documento.
 
 **Casos de caja negra (B8 del TP de Calidad, 09/10/2026).** Valores límite, clases de equivalencia y tablas de
 decisión documentados en `docs/calidad/casos-de-prueba.md`, cada uno con el test que lo implementa. Los que no tenían

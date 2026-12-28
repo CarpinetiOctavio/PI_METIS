@@ -132,3 +132,36 @@ sección 2.
 Log-Normal 2p y 3p, Gamma 2p y 3p y Log-Pearson III (Causa C), y los cambios de orden del ranking en est_05 y est_08
 (Causa D), se atribuyen a la planilla de la tesis, no a METIS.
 
+## 9. est_04: las dos columnas están intercambiadas (addendum del 25/12/2026)
+
+**Qué corrige.** Los registros de julio dan por inexistente la columna de Log-Pearson III indirecto en est_04, y la
+sección 3 no la incluye. Existe: está en la columna de al lado.
+
+**Qué se encontró.** En la Tabla VIII-18 de la tesis (p. 171), la columna rotulada "Log Pearson III (Momentos Método
+Indirecto)" tiene los cuantiles de GVE por máxima verosimilitud, como ya se sabía. La rotulada "General de Valores
+Extremos (Máxima Verosimilitud)" tiene los de Log-Pearson III indirecto, calculados con la U_T de la planilla:
+
+| T | Columna rotulada GVE | LP3 con U_T de la planilla, parámetros impresos | Ídem, parámetros sin redondear |
+|---|---|---|---|
+| 2 | 16,48 | 16,62 | 16,48 |
+| 5 | 34,68 | 35,04 | 34,68 |
+| 10 | 51,85 | 52,43 | 51,85 |
+| 20 | 71,55 | 72,39 | 71,55 |
+| 25 | 78,25 | 79,19 | 78,25 |
+| 50 | 99,44 | 100,68 | 99,44 |
+| 100 | 120,01 | 121,56 | 120,01 |
+
+Con los parámetros impresos (α = 0,180, β = 22,708, y0 = −1,217) la diferencia va de 0,9 % a 1,3 %, y el redondeo la
+explica: en T = 100 admite de 119,47 a 123,68. Sin redondear, calculados desde la serie con la asimetría de `SKEW()`
+(DECISIÓN 013), α = 0,179615, β = 22,70800 e y0 = −1,216985 dan los siete valores con 0,005 m³/s de diferencia como
+máximo.
+
+**Qué cambia en la comparación.** De las 18 crecidas de T = 100 que publica la tesis para los modelos elegidos, 15 tienen
+equivalente en METIS: 8 coinciden a menos de 0,1 % y 7 difieren entre 6,0 % y 54,1 %. En est_04, Log-Pearson III difiere
+40,2 % (168,25 contra 120,01), no 37,0 %. METIS no cambia.
+
+**Límite.** Es una deducción numérica: la planilla no se conserva.
+
+**Cómo se verificó.** Claude Chat y Claude Code calcularon por separado el conteo y la columna con los parámetros
+impresos, con los mismos resultados. El cálculo sin redondear lo hizo Claude Code y lo repitió Claude Chat, que además
+cotejó las 18 crecidas con el PDF de la tesis.

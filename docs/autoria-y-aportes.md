@@ -110,13 +110,13 @@ Base: —. Level: REPO + DOC + DECL (official division and reviews: Kevin; end o
 
 Octavio Carpineti initiated the contact, formulated the queries, coordinated the meetings with Facundo Ganancias and recorded the answers; Kevin Massholder was present on 14/04. The questions of 26/03 to Carlos Catalini and Santiago Vietto and the formal queries of 21/04, whose answers Octavio noted down, were made with Claude. Without AI: "TN - Reuniones al 13/04" in full.
 
-Evidence: "TN - Reuniones al 13/04" and "TN - Reunion 21/04" [link pending]. Base: Carlos Catalini (projects, papers, division into blocks); Facundo Ganancias (content of the answers); Kevin Massholder (email of 25/03 and joint meeting of 27/03). Level: DOC + DECL (Facundo's presence on 27/03 and Kevin's on 14/04; AI). Annex: [Elicitation with the advisors](autoria-y-aportes-anexo.md#elicitation-with-the-advisors).
+Evidence: "TN - Reuniones al 13/04" and "TN - Reunion 21/04" [link](autoria-y-aportes-evidencia/README.md#elicitation-with-the-advisors). Base: Carlos Catalini (projects, papers, division into blocks); Facundo Ganancias (content of the answers); Kevin Massholder (email of 25/03 and joint meeting of 27/03). Level: DOC + DECL (Facundo's presence on 27/03 and Kevin's on 14/04; AI). Annex: [Elicitation with the advisors](autoria-y-aportes-anexo.md#elicitation-with-the-advisors).
 
 #### Theoretical Understanding — 08/04 → 16/04/2026
 
 Theoretical Understanding (v1: 08/04; v3: 12/04 → 16/04) and Stage 2 outputs spreadsheet (12/04): Octavio Carpineti, with Claude, on his own, without being asked. Origin: understanding the thesis in order to know what to ask the advisors, and how. The Requirements Manual v2.0 (29/04/2026) cites the Theoretical Understanding as a source for the Stage 2 pipeline (RF-GEN-P-08) and for the "No converge" and "No aplicable" cases (RF-GEN-P-09), and cites the spreadsheet as "Excel de outputs Etapa 2 — revisado por Facundo como orientación" (RF-GEN-O-08 to O-10).
 
-Evidence: .docx of v3 with editor history, all versions by Octavio (screenshot), and PDF of 12/04 [link pending]. Base: Facundo Ganancias's thesis; appendix "Procesos Hidrológicos y Modelos Probabilísticos" (Caamaño Nelli and Colladon), in "Lluvias de Diseño", provided by Carlos Catalini; Carlos's request of 13/04 (Chow with a chart), in the final version. Level: DOC + DECL (on his own, and the origin; AI; the spreadsheet as the Manual's outputs Excel).
+Evidence: .docx of v3 with editor history, all versions by Octavio (screenshot), and PDF of 12/04 [link](autoria-y-aportes-evidencia/README.md#theoretical-understanding). Base: Facundo Ganancias's thesis; appendix "Procesos Hidrológicos y Modelos Probabilísticos" (Caamaño Nelli and Colladon), in "Lluvias de Diseño", provided by Carlos Catalini; Carlos's request of 13/04 (Chow with a chart), in the final version. Level: DOC + DECL (on his own, and the origin; AI; the spreadsheet as the Manual's outputs Excel).
 
 #### Stage 1 prototype, with its CI/CD — 10/04 → 02/06/2026
 
@@ -128,13 +128,13 @@ Evidence of the CI: `.github/workflows/ci.yml` (`a96ae6e`, 10/04/2026). Base: `S
 
 Kevin Massholder obtained Carlos Catalini's requests of 13/04 (hydrological year versus calendar year; interval input), gave notice of the raster, and requested the real dataset (20/04) and the sources of the SAMHIA statistical tests that are not in the thesis (30/04). Octavio Carpineti recorded the requests of 13/04 in his notes.
 
-Evidence: emails of 20/04 and 30/04 (cited, not published); "TN - Reuniones al 13/04" [link pending]. Base: Carlos Catalini. Level: DOC + DECL (origin of the requests of 13/04). Annex: [Elicitation with Carlos from the prototype](autoria-y-aportes-anexo.md#elicitation-with-carlos-from-the-prototype).
+Evidence: emails of 20/04 and 30/04 (cited, not published); "TN - Reuniones al 13/04" [link](autoria-y-aportes-evidencia/README.md#elicitation-with-carlos-from-the-prototype). Base: Carlos Catalini. Level: DOC + DECL (origin of the requests of 13/04). Annex: [Elicitation with Carlos from the prototype](autoria-y-aportes-anexo.md#elicitation-with-carlos-from-the-prototype).
 
 #### DECISION 070 — 14/04/2026
 
 5% criterion for the EEA (error estándar de ajuste, standard error of fit; thesis equation IV-263), put forward by Facundo Ganancias at the meeting of 14/04/2026, coordinated and recorded by Octavio Carpineti.
 
-Evidence: live notes of 14/04 in the Software Engineering V1.0 draft (version of 14/04, 19:19), transferred to "TN - Reuniones al 13/04", section of 14/04, on 15/04 (version of 13:31) [link pending]. Base: —. Level: DOC. Annex: [DECISION 070](autoria-y-aportes-anexo.md#decision-070).
+Evidence: live notes of 14/04 in the Software Engineering V1.0 draft (version of 14/04, 19:19), transferred to "TN - Reuniones al 13/04", section of 14/04, on 15/04 (version of 13:31) [link](autoria-y-aportes-evidencia/README.md#decision-070). Base: —. Level: DOC. Annex: [DECISION 070](autoria-y-aportes-anexo.md#decision-070).
 
 ### Requirements
 
@@ -148,19 +148,19 @@ Base: Facundo Ganancias's criteria (07/04, 21/04). Level: DOC + REPO + DECL. Ann
 
 **Scope delimitation.** Faced with requests that went beyond the statistical software (raster and interval data input), Octavio Carpineti and Kevin Massholder decided to narrow the project. They put it forward to Facundo Ganancias at the meeting of 14/04/2026, coordinated and recorded by Octavio, and Facundo indicated that preparing series from raw data belongs to another thesis. The decision was set down in section 3.4 of the Project Proposal of 16/04.
 
-Evidence: notes of 14/04 and the 11:25 Project Proposal PDF versus the 17:35 one [link pending]. Base: Facundo Ganancias (grounds: "another thesis"); Carlos Catalini (origin of the requests). Level: DOC + DECL (joint decision). Annex: [Scope delimitation](autoria-y-aportes-anexo.md#scope-delimitation).
+Evidence: notes of 14/04 and the 11:25 Project Proposal PDF versus the 17:35 one [link](autoria-y-aportes-evidencia/README.md#scope-delimitation). Base: Facundo Ganancias (grounds: "another thesis"); Carlos Catalini (origin of the requests). Level: DOC + DECL (joint decision). Annex: [Scope delimitation](autoria-y-aportes-anexo.md#scope-delimitation).
 
 #### Requirements document — 14/04 → 29/04/2026
 
 Requirements document: drafts of Software Engineering V1.0 (14/04) and V2.0 (15/04), Requirements Manual v1.0 (25/04) and v2.0 (29/04); Octavio Carpineti, with Claude. The live notes of 14/04 in the V1.0 draft are Octavio's. Later development by Kevin Massholder: v3.0 and v4.0 (see Temporal aggregation to annual maxima).
 
-Evidence: Requirements Manual (native Doc, revisions by Octavio only) and the v2.0 PDF of 29/04 [link pending]. Base: the one each RF states: Facundo Ganancias (14/04), Carlos Catalini (13/04), Kevin's prototype validated by Carlos, thesis, the same appendix. Level: DOC + DECL (AI).
+Evidence: Requirements Manual (native Doc, revisions by Octavio only) and the v2.0 PDF of 29/04 [link](autoria-y-aportes-evidencia/README.md#requirements-document). Base: the one each RF states: Facundo Ganancias (14/04), Carlos Catalini (13/04), Kevin's prototype validated by Carlos, thesis, the same appendix. Level: DOC + DECL (AI).
 
 #### Project Proposal — 16/04 and 01/05/2026
 
 Project Proposal: joint (Octavio Carpineti and Kevin Massholder), with AI; versions of 16/04 and 01/05. The domain-agnostic approach was written by Octavio Carpineti. The ClickUp Gantt chart linked in its section 4, a plan that does not record the actual course of the work, was made by Kevin Massholder.
 
-Evidence: Kevin's .docx and PDF with SHA-256, and the editor history of the .docx [link pending]. Base: the course template. Level: DOC + DECL (joint; Gantt chart). Annex: [Project Proposal](autoria-y-aportes-anexo.md#project-proposal).
+Evidence: Kevin's .docx and PDF with SHA-256, and the editor history of the .docx [link](autoria-y-aportes-evidencia/README.md#project-proposal). Base: the course template. Level: DOC + DECL (joint; Gantt chart). Annex: [Project Proposal](autoria-y-aportes-anexo.md#project-proposal).
 
 ### Architecture and infrastructure
 
@@ -168,7 +168,7 @@ Evidence: Kevin's .docx and PDF with SHA-256, and the editor history of the .doc
 
 Architecture v1.0 (01/05) and v2.0 (02/06 → 18/06): Octavio Carpineti, with Claude. Later development by Kevin Massholder: v3.0 (13/08) and v4.0 (02/10).
 
-Evidence: native Docs of v1.0 and v2.0, revisions by Octavio only [link pending]. Base: —. Level: DOC + DECL (AI); v3.0 and v4.0: DECL.
+Evidence: native Docs of v1.0 and v2.0, revisions by Octavio only [link](autoria-y-aportes-evidencia/README.md#architecture-v10-and-v20). Base: —. Level: DOC + DECL (AI); v3.0 and v4.0: DECL.
 
 #### PI_METIS scaffolding — 04/05 → 15/05/2026
 
@@ -214,7 +214,7 @@ Evidence: `d201285` (26/05/2026). Base: Bulletin 17B; Escalante Sandoval & Reyes
 
 Transcription of the hydrometric information of the thesis (02/06 → 14/07/2026): turning the PDF into text with Gemini; transfer to spreadsheets and verification against the thesis, table by table, in Octavio Carpineti's charge; conversion of the spreadsheets to markdown with Claude Code.
 
-Evidence: "Serie (Sheet 1)" sections of `regresion-pipeline/` and `regresion-unitaria/` (`b0b9196`, 18/06/2026: est_02; `5e9edaf`, 18/07/2026: the rest); Octavio Carpineti's spreadsheets, with revisions and verification images [link pending]. Base: Facundo Ganancias's thesis (ch. VII, Stage 1; annex, ch. XIII, Stage 2 parameters); EVARSA series (La Suela: CRSA). Level: REPO (records) + DOC + DECL (AI).
+Evidence: "Serie (Sheet 1)" sections of `regresion-pipeline/` and `regresion-unitaria/` (`b0b9196`, 18/06/2026: est_02; `5e9edaf`, 18/07/2026: the rest); Octavio Carpineti's spreadsheets, with revisions and verification images [link](autoria-y-aportes-evidencia/README.md#transcription-of-the-hydrometric-information). Base: Facundo Ganancias's thesis (ch. VII, Stage 1; annex, ch. XIII, Stage 2 parameters); EVARSA series (La Suela: CRSA). Level: REPO (records) + DOC + DECL (AI).
 
 #### Regression with tolerances — 18/06 (`b0b9196`: est_02) → 18/07/2026 (`5e9edaf`: the other 8)
 
@@ -258,7 +258,7 @@ Phase 4 — end-to-end regression: the full pipeline against the 9 stations of t
 
 Base: Facundo Ganancias's thesis: series, results and model selection for the 9 stations, including Facundo's graphical criterion at est_04. Level: DOC + REPO + DECL.
 
-#### `pendientes-facundo.md` — 18/07/2026 (precursor: PDF of 14/07 [link pending])
+#### `pendientes-facundo.md` — 18/07/2026 (precursor: PDF of 14/07 [link](autoria-y-aportes-evidencia/README.md#pendientes-facundomd))
 
 `pendientes-facundo.md`: log of queries to the advisors, created by Octavio Carpineti (`5e9edaf`, 18/07/2026), with the questions from the engine audit written for closed-ended answers. The writing, with AI. Kevin Massholder added the temporal aggregation section (12/08 to 29/08/2026, DECISIONS 057, 065, 066 and 067) and, from 18/10/2026, the answers received (see Consolidated Questions v3). He also added question sections on the Generalized Pareto (`518b7b3`, 01/10) and the significance level (`b6d6c65`, 19/10). On 29/10 he recorded the answers to the four questions presented at the meeting with the advisors (`cda6cd3`): U_T and Student's t partition with odd n (see Comparison with other tools), the Mann-Kendall tails (from his audit of 20/09) and the Generalized Pareto.
 
@@ -418,7 +418,7 @@ Base: template provided by the capstone course. Level: DOC.
 
 The IPI of v1 ("METIS - Informe Final de Grado", 09/11/2026) carries both names on its cover and is presented by Kevin Massholder; Octavio Carpineti presents his own IPI with v2. Octavio wrote Block A (presentation of the topic, diagnosis and objectives; units A1 to A5), which the final version keeps in chapters 1, 3 and 4; Block B (theoretical framework; units B1 to B20), which is the base of chapter 5: Kevin reorganized and developed it, kept its figures, redrawn, and added sections of his own. The conclusions under Octavio's name are his. The rest is Kevin's.
 
-Evidence: files of Block A (12/08/2026) and Block B (13/08/2026), the draft "IPI - METIS 20-08-2026" and the final version in Kevin's Drive [link pending]. Base: —. Level: DOC + DECL. Annex: [IPI of v1](autoria-y-aportes-anexo.md#ipi-of-v1).
+Evidence: files of Block A (12/08/2026) and Block B (13/08/2026), the draft "IPI - METIS 20-08-2026" and the final version in Kevin's Drive [link](autoria-y-aportes-evidencia/README.md#ipi-of-v1). Base: —. Level: DOC + DECL. Annex: [IPI of v1](autoria-y-aportes-anexo.md#ipi-of-v1).
 
 ## Part 9 — Sign-off
 
